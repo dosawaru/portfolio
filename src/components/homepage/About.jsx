@@ -41,7 +41,7 @@ export default function About() {
             ref={profile}
             loading="lazy"
             className="aspect-square h-auto w-full rounded-md object-cover object-center md:aspect-auto"
-            src={profileImg}
+            // src={}
             width="600"
             height="800"
             alt="portrait image of daniel"

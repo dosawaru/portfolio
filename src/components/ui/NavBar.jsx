@@ -55,11 +55,22 @@ export default function NavBar({ sectionRefs }) {
   });
 
   useEffect(() => {
+    // sectionRefs is an array of DOM nodes (Role, WorkExperience, Works, ...)
+    // If you want different start/end triggers for a specific section (e.g. 'works'),
+    // detect it here and override the defaults.
     sectionRefs.forEach((section) => {
+      if (!section) return; // skip empty slots
+
+      const isWorks =
+        section.id === "works" || section.classList?.contains("nav-change");
+
+      const startValue = isWorks ? "top 300px" : "top 0px"; // <-- change these to tune when 'works' triggers
+      const endValue = isWorks ? "bottom 200px" : "bottom 0px"; // <-- change these to tune when it ends
+
       ScrollTrigger.create({
         trigger: section,
-        start: "top 375px",
-        end: "bottom 300px",
+        start: startValue,
+        end: endValue,
         // markers: true,
         animation: gsap
           .timeline()

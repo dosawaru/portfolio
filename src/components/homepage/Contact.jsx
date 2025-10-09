@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/all";
 import { gsap } from "gsap";
 import Heading from "../ui/Heading";
 
-export default function Contact({ forwardedRef }) {
+export default function Contact() {
   const [time, setTime] = useState(new Date().toLocaleTimeString());
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -229,6 +229,18 @@ export default function Contact({ forwardedRef }) {
                 <div className="relative">
                   <span>LinkedIn</span>
                   <span className="absolute bottom-0 left-0 h-[0.12em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
+                </div>
+              </a>
+              <a
+                href="/Daniel_Osawaru_Resume.pdf"
+                className="group flex items-center space-x-2"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon icon="mdi:file-document-outline" color="#666" />
+                <div className="relative">
+                  <span>Resume</span>
+                  <span className="absolute bottom-0 left-0 h-[0.10em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
                 </div>
               </a>
             </div>

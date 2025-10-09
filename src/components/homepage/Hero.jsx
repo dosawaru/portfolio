@@ -83,7 +83,9 @@ export default function Hero() {
                 interfaces that people love to use.”
               </blockquote>
               <a
-                href="#contact"
+                href="/Daniel_Osawaru_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
                 className="button hover-grow mb-6 mt-8 inline-block"
               >
                 Download Resume
@@ -115,7 +117,8 @@ export default function Hero() {
                 interfaces that people love to use.”
               </blockquote>
               <a
-                href="#contact"
+                href="/resume.pdf"
+                download="Daniel-Osawaru-Resume.pdf"
                 className="button hover-grow mt-6 inline-block"
               >
                 Download Resume

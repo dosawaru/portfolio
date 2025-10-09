@@ -50,7 +50,7 @@ export default function Experience({ description, items }) {
               key={index}
               className={`font-general text-body-1 text-special font-extrabold md:text-5xl ${
                 index === items.length - 1
-                  ? "last:text-lg last:text-accent-400 sm:text-base sm:text-accent-400"
+                  ? "last:text-lg last:text-accent-300 sm:text-base sm:text-accent-300"
                   : ""
               }`}
             >
