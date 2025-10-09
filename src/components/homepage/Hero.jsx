@@ -1,6 +1,8 @@
 import { gsap } from "gsap";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import EmailButton from "../ui/EmailButton";
+import { ReactTyped } from "react-typed";
+import star from "/src/assets/images/star.png";
 
 export default function Hero() {
   const nameRef = useRef(null);
@@ -8,7 +10,32 @@ export default function Hero() {
   const artRef = useRef(null);
   const scrollRef = useRef(null);
 
+  const roles = [
+    "Aspiring Software Developer",
+    "Student of Data Science",
+    "Building Software Solutions",
+    "Turning Data into Insight",
+    "Engineer",
+  ];
+
+  const terminalBackground = "#1a1a1a"; // A dark gray/black for a terminal
+  const terminalText = "#00ff00"; // Classic bright green text
+  const windowControlColor = "#bbbbbb";
+
+  // Track window width for responsive design
+  const [windowWidth, setWindowWidth] = useState(
+    typeof window !== "undefined" ? window.innerWidth : 0
+  );
+
   useEffect(() => {
+    // Handle window resize
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+    };
+
+    // Add event listener
+    window.addEventListener("resize", handleResize);
+
     // Use explicit fromTo animations with small delays so final opacity is guaranteed to 1
     if (nameRef.current) {
       gsap.fromTo(
@@ -38,6 +65,11 @@ export default function Hero() {
         { opacity: 1, y: 0, duration: 1, ease: "power4.out", delay: 1.2 }
       );
     }
+
+    // Cleanup function
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   return (
@@ -75,12 +107,11 @@ export default function Hero() {
           {/* Left column: intro + resume button (shows first on md left) */}
           <div className="w-full md:w-1/3 md:pl-4">
             <div className="hidden md:block">
-              <blockquote
-                ref={introRef}
-                className="mt-4 max-w-xs italic text-secondary-500"
-              >
-                “Design is the bridge between ideas and reality — I craft
-                interfaces that people love to use.”
+              <blockquote className="mt-4 max-w-xs italic text-secondary-700">
+                “Life is too short to get bogged down and be discouraged. You
+                have to keep moving. You have to keep going. Put one foot in
+                front of the other, smile and just keep on rolling.” <br />-
+                Kobe Bryant
               </blockquote>
               <a
                 href="/Daniel_Osawaru_Resume.pdf"
@@ -93,19 +124,103 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Center column: art block */}
           <div className="z-30 flex w-full items-center justify-center md:w-1/3">
             <div
-              ref={artRef}
-              className="mt-2 rounded-xl"
+              className="mt-2 rounded-xl p-5"
               style={{
-                height: "min(40vh,420px)",
-                width: "clamp(180px,38vw,320px)",
-                backgroundColor: "#000",
-                boxShadow: "0 10px 40px rgba(0,0,0,0.25)",
+                width: "clamp(200px, 35vw, 350px)",
+                height: windowWidth > 730 ? "250px" : "280px",
+                backgroundColor: terminalBackground,
+                boxShadow: "0 15px 50px rgba(0,0,0,0.6)",
                 zIndex: 20,
+                fontFamily: "'Courier New', Courier, monospace",
+                color: terminalText,
+                overflow: "hidden",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "flex-start",
               }}
-            ></div>
+            >
+              {/* --- 1. Top Window Controls / Title Bar --- */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  marginBottom: "1.5rem",
+                  paddingBottom: "0.5rem",
+                  borderBottom: `1px solid ${terminalText}33`,
+                }}
+              >
+                <div
+                  style={{
+                    width: "10px",
+                    height: "10px",
+                    borderRadius: "50%",
+                    backgroundColor: "#ff5f56",
+                    marginRight: "5px",
+                  }}
+                ></div>
+                <div
+                  style={{
+                    width: "10px",
+                    height: "10px",
+                    borderRadius: "50%",
+                    backgroundColor: "#ffbd2e",
+                    marginRight: "5px",
+                  }}
+                ></div>
+                <div
+                  style={{
+                    width: "10px",
+                    height: "10px",
+                    borderRadius: "50%",
+                    backgroundColor: "#27c93f",
+                    marginRight: "15px",
+                  }}
+                ></div>
+                <span
+                  style={{
+                    color: windowControlColor,
+                    fontSize: "1.2rem",
+                    marginLeft: "auto",
+                  }}
+                >
+                  <img src={star} alt="star icon" className="h-6 w-6" />
+                </span>
+              </div>
+
+              {/* --- 2. Static Command History --- */}
+              <span style={{ fontSize: "1rem", lineHeight: "1.5" }}>
+                <span style={{ color: "#ffffff" }}>user:~$</span>{" "}
+                <span style={{ color: terminalText }}>
+                  cd projects/data-analytics
+                </span>
+                <br />
+                <span style={{ color: "#ffffff" }}>user:~$</span>{" "}
+                <span style={{ color: terminalText }}>git status</span>
+                <br />
+                <span style={{ color: "lightblue" }}>On branch main</span>
+              </span>
+
+              <br />
+
+              {/* --- 3. The Live Typing Animation --- */}
+              <span style={{ fontSize: "1rem", lineHeight: "1.5" }}>
+                <span style={{ color: "#ffffff" }}>user:~$</span>{" "}
+                <span style={{ color: terminalText }}>echo "I am a </span>
+                <span style={{ color: terminalText }}>
+                  <ReactTyped
+                    strings={roles}
+                    typeSpeed={60}
+                    backSpeed={30}
+                    backDelay={1500}
+                    loop
+                    cursorChar="_"
+                  />
+                </span>
+                <span style={{ color: terminalText }}>"</span>
+              </span>
+            </div>
           </div>
 
           {/* Right column: spacer / future links */}

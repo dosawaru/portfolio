@@ -124,8 +124,8 @@ export default function NavBar({ sectionRefs }) {
             />
             <g>
               <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
+                fillRule="evenodd"
+                clipRule="evenodd"
                 d="M31.5 0C31.6188 1.88159 33.1184 3.38118 35 3.5C33.1184 3.61883 31.6188 5.1184 31.5 7C31.3812 5.1184 29.8816 3.61883 28 3.5C29.8816 3.38118 31.3812 1.88159 31.5 0Z"
                 fill="currentColor"
               />
