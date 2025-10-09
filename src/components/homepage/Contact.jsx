@@ -3,6 +3,14 @@ import { useEffect, useState, useRef } from "react";
 import { ScrollTrigger } from "gsap/all";
 import { gsap } from "gsap";
 import Heading from "../ui/Heading";
+import ReactGA from "react-ga4";
+
+const TRACKING_ID = "G-GT7960BTZ5";
+try {
+  ReactGA.initialize(TRACKING_ID);
+} catch (e) {
+  console.warn("GA event failed", e);
+}
 
 export default function Contact() {
   const [time, setTime] = useState(new Date().toLocaleTimeString());
@@ -279,6 +287,17 @@ export default function Contact() {
                 className="group flex items-center space-x-2"
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => {
+                  try {
+                    ReactGA.event({
+                      category: "Resume",
+                      action: "download_click",
+                      label: "Contact Resume",
+                    });
+                  } catch (e) {
+                    console.warn("GA event failed", e);
+                  }
+                }}
               >
                 <Icon icon="mdi:file-document-outline" color="#666" />
                 <div className="relative">

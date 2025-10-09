@@ -3,12 +3,28 @@ import { useRef, useEffect, useState } from "react";
 import EmailButton from "../ui/EmailButton";
 import { ReactTyped } from "react-typed";
 import star from "/src/assets/images/star.png";
+import ReactGA from "react-ga4";
 
 export default function Hero() {
   const nameRef = useRef(null);
   const introRef = useRef(null);
   const artRef = useRef(null);
   const scrollRef = useRef(null);
+
+  const TRACKING_ID = "G-GT7960BTZ5";
+  ReactGA.initialize(TRACKING_ID);
+
+  const handleResumeClick = (label = "Hero Resume") => {
+    try {
+      ReactGA.event({
+        category: "Resume",
+        action: "download_click",
+        label,
+      });
+    } catch (e) {
+      console.warn("GA event failed", e);
+    }
+  };
 
   const roles = [
     "Aspiring Software Developer",
@@ -118,6 +134,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 className="button hover-grow mb-6 mt-8 inline-block"
+                onClick={() => handleResumeClick("Hero Desktop Resume")}
               >
                 Download Resume
               </a>
@@ -238,6 +255,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 className="button hover-grow mb-6 mt-8 inline-block"
+                onClick={() => handleResumeClick("Hero Mobile Resume")}
               >
                 Download Resume
               </a>
