@@ -7,6 +7,8 @@ import Heading from "../ui/Heading";
 export default function Contact() {
   const [time, setTime] = useState(new Date().toLocaleTimeString());
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formError, setFormError] = useState(false);
 
   const heading = useRef(null);
   const body = useRef(null);
@@ -79,6 +81,27 @@ export default function Contact() {
     }
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const form = e.target;
+
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString(),
+    })
+      .then(() => {
+        setFormSubmitted(true);
+        setFormError(false);
+        form.reset();
+        setTimeout(() => setFormSubmitted(false), 5000);
+      })
+      .catch(() => {
+        setFormError(true);
+        setTimeout(() => setFormError(false), 5000);
+      });
+  };
+
   return (
     <section
       id="contact"
@@ -106,13 +129,20 @@ export default function Contact() {
           </p>
           <form
             name="contact"
-            action="/contact"
             autoComplete="off"
-            // eslint-disable-next-line react/no-unknown-property
             className="mt-10 font-grotesk"
             method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+            onSubmit={handleSubmit}
           >
             <input type="hidden" name="form-name" value="contact" />
+            {/* Honeypot field for spam protection */}
+            <div style={{ display: "none" }}>
+              <label>
+                Don't fill this out if you're human: <input name="bot-field" />
+              </label>
+            </div>
             <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2">
               <div className="relative z-0">
                 <input
@@ -174,6 +204,19 @@ export default function Contact() {
                 </span>
               </span>
             </button>
+
+            {/* Form feedback messages */}
+            {formSubmitted && (
+              <p className="mt-4 font-medium text-green-600">
+                Thank you! Your message has been sent successfully.
+              </p>
+            )}
+            {formError && (
+              <p className="mt-4 font-medium text-red-600">
+                Sorry, there was an error sending your message. Please try
+                again.
+              </p>
+            )}
           </form>
         </div>
         <div className="col-span-2 grid grid-cols-1 gap-x-4 gap-y-8 text-accent-300 sm:grid-cols-2 sm:gap-y-0 md:grid-cols-1">
