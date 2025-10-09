@@ -227,14 +227,17 @@ export default function Hero() {
           <div className="w-full md:flex md:w-1/3 md:flex-col md:items-start md:pl-2 ">
             {/* On small screens show intro under art (kept below via ordering) */}
             <div className="p-bottom-1 mt-6 w-full px-6 pb-8 text-center md:hidden">
-              <blockquote className="mx-auto max-w-md italic text-secondary-500">
-                “Design is the bridge between ideas and reality — I craft
-                interfaces that people love to use.”
+              <blockquote className="mx-auto max-w-md italic text-secondary-700">
+                “Life is too short to get bogged down and be discouraged. You
+                have to keep moving. You have to keep going. Put one foot in
+                front of the other, smile and just keep on rolling.” <br />-
+                Kobe Bryant
               </blockquote>
               <a
-                href="/resume.pdf"
-                download="Daniel-Osawaru-Resume.pdf"
-                className="button hover-grow mt-6 inline-block"
+                href="/Daniel_Osawaru_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="button hover-grow mb-6 mt-8 inline-block"
               >
                 Download Resume
               </a>
