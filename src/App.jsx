@@ -12,6 +12,11 @@ import WorkExperience from "./components/homepage/WorkExperience";
 import Contact from "./components/homepage/Contact";
 import Footer from "./components/ui/Footer";
 
+import ReactGA from "react-ga4";
+
+const MEASUREMENT_ID = "G-GT7960BTZ5";
+ReactGA.initialize(MEASUREMENT_ID);
+
 const App = () => {
   gsap.registerPlugin(ScrollTrigger);
 
@@ -46,7 +51,7 @@ const App = () => {
       <main className="px-5 md:px-10 xl:px-20 2xl:px-28">
         <Role forwardedRef={(el) => (sectionRefs.current[0] = el)} /> <About />
         <WorkExperience forwardedRef={(el) => (sectionRefs.current[1] = el)} />
-        {/* <Works forwardedRef={(el) => (sectionRefs.current[2] = el)} /> */}
+        <Works forwardedRef={(el) => (sectionRefs.current[2] = el)} />
         <Skills />
         <Contact />
       </main>

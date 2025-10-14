@@ -2,6 +2,12 @@ import Experience from "../ui/Experience";
 import Heading from "../ui/Heading";
 
 export default function WorkExperience() {
+  const experience00 = [
+    "Intramural Sports Coordinator",
+    "@ ASU",
+    "Aug 2025 - Present",
+  ];
+
   const experience0 = [
     "Computer Training Instructor",
     "@ ACCN",
@@ -24,6 +30,11 @@ export default function WorkExperience() {
     "Software Engineer Intern",
     "@ Andie-work",
     "Sep 2020 - Jan 2021",
+  ];
+
+  const description00 = [
+    "- Coordinated and managed intramural sports activities for over 500 students, enhancing campus engagement and promoting physical wellness",
+    "- Assisted with hiring and onboarding student staff and maintained an inventory of sports equipment to ensure timely replacements and budget adherence",
   ];
 
   const description0 = [
@@ -53,6 +64,7 @@ export default function WorkExperience() {
     <section id="experience" className="my-[10%]" aria-label="work experience">
       <Heading title="work experience" />
       <div className="space-y-14">
+        <Experience description={description00} items={experience00} />
         <Experience description={description0} items={experience0} />
         <Experience description={description1} items={experience1} />
         <Experience description={description2} items={experience2} />
