@@ -17,6 +17,8 @@ import ReactGA from "react-ga4";
 const MEASUREMENT_ID = "G-GT7960BTZ5";
 ReactGA.initialize(MEASUREMENT_ID);
 
+ReactGA.initialize(MEASUREMENT_ID, { gtagOptions: { debug_mode: true } });
+
 const App = () => {
   gsap.registerPlugin(ScrollTrigger);
 
