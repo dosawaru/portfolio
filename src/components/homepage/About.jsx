@@ -66,7 +66,10 @@ export default function About() {
               cloud systems, and creating web experiences that are both
               functional and user-friendly. I am currently exploring how to
               leverage AI and deepen my understanding of how it works,
-              continuously learning and experimenting with new technologies.
+              continuously learning and experimenting with new technologies. I
+              look to help create solutions that not only solve problems for
+              everyday people but also enhance user experiences and drive
+              innovation.
               <br></br>
               <br></br>
               Outside of coding and technology, I enjoy keeping up with sports,
