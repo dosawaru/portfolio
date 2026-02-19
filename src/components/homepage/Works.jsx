@@ -56,7 +56,7 @@ export default function Works({ forwardedRef }) {
             link="https://drive.google.com/drive/folders/1-AlnjrXWUhWdejuWJPE6wwVvrKQFlgoi?usp=sharing"
             img={robot}
             alt="Robotic Programming"
-            name=" Autonomous Robot using Computer Vision and Path Planning"
+            name="Autonomous Robot using Computer Vision and Path Planning"
             type="Robotics • Programming • Automation"
             year="2023"
             tools="Python • Raspberry PI • BrickPi3"

@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="flex flex-col justify-between md:w-[62.5vw] md:flex-row lg:w-[57.5vw]">
         <div className="flex space-x-1">
           <span>&copy;</span>
-          <span>2025</span>
+          <span>2026</span>
           <span className="font-extrabold uppercase 2xl:text-body-1">
             Daniel Osawaru
           </span>

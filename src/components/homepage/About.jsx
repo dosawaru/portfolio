@@ -19,12 +19,12 @@ export default function About() {
         .to(
           heading.current,
           { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0
+          0,
         )
         .to(
           body.current,
           { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0.2
+          0.2,
         ),
 
       toggleActions: "play none none none",
@@ -69,7 +69,8 @@ export default function About() {
               continuously learning and experimenting with new technologies. I
               look to help create solutions that not only solve problems for
               everyday people but also enhance user experiences and drive
-              innovation.
+              innovation (e.g. the governance tool I built at CIBC as a software
+              developer intern!).
               <br></br>
               <br></br>
               Outside of coding and technology, I enjoy keeping up with sports,
@@ -77,7 +78,7 @@ export default function About() {
               friends.
               <br></br>
               <br></br>I am currently seeking full-time opportunities starting
-              January 2026. If you have a role that aligns with my skills and
+              May 2026. If you have a role that aligns with my skills and
               aspirations, please feel free to reach out!
               <br></br>
               <br></br>

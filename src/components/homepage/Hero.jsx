@@ -27,11 +27,11 @@ export default function Hero() {
   };
 
   const roles = [
-    "Aspiring Software Developer",
-    "Student of Data Science",
-    "Building Software Solutions",
+    "Aspiring Data Scientist",
+    "Student of Machine Learning",
+    "Shipping Full-Stack Apps",
     "Turning Data into Insight",
-    "Engineer",
+    "Data-Driven Developer & Engineer",
   ];
 
   const terminalBackground = "#1a1a1a"; // A dark gray/black for a terminal
@@ -40,7 +40,7 @@ export default function Hero() {
 
   // Track window width for responsive design
   const [windowWidth, setWindowWidth] = useState(
-    typeof window !== "undefined" ? window.innerWidth : 0
+    typeof window !== "undefined" ? window.innerWidth : 0,
   );
 
   useEffect(() => {
@@ -57,28 +57,28 @@ export default function Hero() {
       gsap.fromTo(
         nameRef.current,
         { y: 80, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.4, ease: "power4.out", delay: 0 }
+        { y: 0, opacity: 1, duration: 1.4, ease: "power4.out", delay: 0 },
       );
     }
     if (introRef.current) {
       gsap.fromTo(
         introRef.current,
         { x: -30, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1.2, ease: "power4.out", delay: 0.6 }
+        { x: 0, opacity: 1, duration: 1.2, ease: "power4.out", delay: 0.6 },
       );
     }
     if (artRef.current) {
       gsap.fromTo(
         artRef.current,
         { scale: 0.96, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1.6, ease: "power4.out", delay: 0.9 }
+        { scale: 1, opacity: 1, duration: 1.6, ease: "power4.out", delay: 0.9 },
       );
     }
     if (scrollRef.current) {
       gsap.fromTo(
         scrollRef.current,
         { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 1, ease: "power4.out", delay: 1.2 }
+        { opacity: 1, y: 0, duration: 1, ease: "power4.out", delay: 1.2 },
       );
     }
 
@@ -94,10 +94,6 @@ export default function Hero() {
       className="relative flex min-h-screen w-full select-none items-center justify-center"
       style={{ scrollMarginTop: 96 }}
     >
-      {/* Top-left status removed (moved to NavBar) and top-center placeholder removed */}
-
-      {/* Top-right nav kept in NavBar component — do not change here */}
-
       {/* Main content area */}
       <div
         className="z-10 flex min-h-[80vh] w-full max-w-[1200px] flex-col items-center justify-center px-6 pt-20 md:pt-24"
@@ -308,12 +304,14 @@ export default function Hero() {
       {/* Bottom-right scroll hint kept subtle */}
       <div
         ref={scrollRef}
-        className="absolute bottom-8 right-8 hidden text-right md:block "
+        className="absolute bottom-8 right-8 z-40 hidden text-right md:block"
       >
         <p className="text-sm font-light text-gray-500">
           Looking for Full-Time Opportunities
         </p>
-        <p className="text-6xl font-extrabold">JAN 2026</p>
+        <p className="text-4xl font-extrabold md:text-5xl lg:text-6xl">
+          May 2026
+        </p>
       </div>
     </section>
   );
