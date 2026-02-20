@@ -6,6 +6,7 @@ export default function Skill() {
     "NumPy",
     "SciPy",
     "Pandas",
+    "PyTorch",
     "Scikit-learn",
     "MySQL",
     "ML & Data",
@@ -23,10 +24,11 @@ export default function Skill() {
 
   const webSystems = [
     "React/Next.js",
+    "Flutter",
     "Node.js",
     "Rest APIs",
     "Docker & Kubernetes",
-    "Azure",
+    "Azure/AWS",
     "Web & Systems",
   ];
 
@@ -35,18 +37,18 @@ export default function Skill() {
       <Heading title="skills" />
       <div className="space-y-14">
         <Skills
-          title="my expertises"
-          description="From my past experiencess, projects, and coursework involve Python, JavaScript, SQL, Java, Bash, and C to name a few. These languages allow me to effectively design, develop, and optimize solutions for various domains, leveraging solid coding principles and technical skills."
+          title="the languages I speak"
+          description="I’m a big believer in using the right tool for the job. Whether it’s the flexibility of Python and JavaScript, the structure of Java and C, or the efficiency of Bash and SQL, I enjoy diving into the syntax that solves the problem at hand."
           items={languages}
         />
         <Skills
-          title="my digital tool box"
-          description="I work with frameworks and technologies like React/Next.js, Node.js, REST APIs, Docker & Kubernetes, and Azure. These tools help me create web applications, manage systems, and explore new areas in web development."
+          title="my digital toolbox"
+          description="I build for the modern web using React, Next.js, and Node.js, and I rely on Docker and Azure to keep things running smoothly. For me, it’s not just about writing code, it’s about architecting systems that are scalable, efficient, and user-friendly."
           items={webSystems}
         />
         <Skills
-          title="my data & ML stack"
-          description="For data analysis and machine learning, I use libraries and tools such as NumPy, SciPy, Pandas, Scikit-learn, and MySQL. They are essential for handling data, building models, and analyzing results in my studies and projects. I'm committed to continuous learning to stay updated with the latest advancements in the field."
+          title="data & intelligence"
+          description="Data only matters if you can make sense of it and information can be extracted from it. I use the NumPy/Pandas ecosystem and Scikit-learn to pull insights out of the noise. I’m constantly experimenting here, bridging the gap between raw numbers and meaningful predictions."
           items={mlData}
         />
       </div>

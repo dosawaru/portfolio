@@ -33,31 +33,32 @@ export default function WorkExperience() {
   ];
 
   const description00 = [
-    "- Coordinated and managed intramural sports activities for over 500 students, enhancing campus engagement and promoting physical wellness",
-    "- Assisted with hiring and onboarding student staff and maintained an inventory of sports equipment to ensure timely replacements and budget adherence",
+    "- Coordinat and manage intramural sports for 500+ students, driving campus engagement and physical wellness",
+    "- Manage student staff scheduling, performance, and day-to-day operations also well as support hiring and onboarding process",
+    "- Maintain equipment inventory and track replacements for budget compliance",
   ];
 
   const description0 = [
-    "- Instructed 80+ students (Java, Python, Web, AI, CAD) in live online camps, achieving a 95% course completion rate",
-    "- Improved average student test scores by 20% through hands-on coding instruction",
+    "- Delivered live online instruction to 80+ students in Java, Python, Web, AI, and CAD; achieved 95% course completion",
+    "- Raised average student test scores by 20% through hands-on coding labs and structured feedback",
   ];
 
   const description1 = [
-    "- Built and launched 10+ responsive websites using WordPress, JavaScript, HTML/CSS, and REST APIs",
-    "- Improved accessibility and engagement by 30% through WCAG-compliant designs",
+    "- Built and launched 10+ responsive sites with WordPress, JavaScript, HTML/CSS, and REST APIs",
+    "- Improved accessibility and engagement by 30% via WCAG-compliant design and UX improvements",
   ];
 
   const description2 = [
-    "- Developed a Data Ethics Usage Framework web app (Angular/Node.js/REST) with authentication and audit logging, enabling 2,000+ employees to make informed governance decisions",
-    "- Migrated Dockerized services to Azure AKS/DBaaS, reducing database costs by 30%",
-    "- Automated monitoring and CI/CD (Python, Jenkins, GitHub Actions), cutting work by 40% and accelerating releases",
-    "- Led Agile/Scrum adoption and earned Exceptional Student Award (Top 10% of 1,500 students)",
+    "- Developed Data Ethics Usage Framework web app (Angular/Node.js/REST) with auth and audit logging; used by 2,000+ employees for governance decisions",
+    "- Migrated Dockerized services to Azure AKS/DBaaS, cutting database costs by 30%",
+    "- Automated monitoring and CI/CD with Python, Jenkins, and GitHub Actions; reduced manual work by 40% and sped up releases",
+    "- Led Agile/Scrum adoption; received Exceptional Student Award (top 10% of 1,500 co-op students)",
   ];
 
   const description3 = [
-    "- Optimized CI/CD pipelines with GitHub Actions, reducing build times by 20%",
-    "- Developed cross-platform features with React Native and Django REST APIs",
-    "- Built and optimized REST APIs (Redux), improving reliability and boosting engagement by 15%",
+    "- Optimized CI/CD with GitHub Actions, reducing build times by 20%",
+    "- Shipped cross-platform features with React Native and Django REST APIs",
+    "- Built and tuned REST APIs with Redux; improved reliability and increased engagement by 15%",
   ];
 
   return (
