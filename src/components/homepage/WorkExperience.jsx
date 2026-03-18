@@ -33,7 +33,7 @@ export default function WorkExperience() {
   ];
 
   const description00 = [
-    "- Coordinat and manage intramural sports for 500+ students, driving campus engagement and physical wellness",
+    "- Coordinate and manage intramural sports for 500+ students, driving campus engagement and physical wellness",
     "- Manage student staff scheduling, performance, and day-to-day operations also well as support hiring and onboarding process",
     "- Maintain equipment inventory and track replacements for budget compliance",
   ];
