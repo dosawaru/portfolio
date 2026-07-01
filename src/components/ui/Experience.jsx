@@ -42,15 +42,15 @@ export default function Experience({ description, items }) {
     >
       <div
         ref={job}
-        className=" translate-y-10 select-none leading-[2.3rem] text-secondary-600 opacity-0  md:leading-[2.5rem] lg:leading-[3.4rem]"
+        className=" translate-y-10 select-none leading-tight text-secondary-600 opacity-0"
       >
         {items.map((item, index) => {
           return (
             <p
               key={index}
-              className={`font-general text-body-1 text-special font-bold md:text-5xl ${
+              className={`font-general text-special font-bold ${
                 index === items.length - 1
-                  ? "last:text-lg last:text-accent-300 sm:text-base sm:text-accent-300"
+                  ? "mt-3 text-lg text-accent-300 sm:text-base"
                   : ""
               }`}
             >
@@ -63,7 +63,7 @@ export default function Experience({ description, items }) {
         <div className="space-y-3 2xl:space-y-10">
           <div
             ref={body}
-            className="max-w-md translate-y-10 text-body-1 opacity-0  xl:max-w-2xl 2xl:text-3xl"
+            className="max-w-md translate-y-10 text-body-1 opacity-0  xl:max-w-2xl"
           >
             {Array.isArray(description) ? (
               description.map((line, i) => {

@@ -107,7 +107,7 @@ export default function Hero() {
             style={{
               color: "#000",
               zIndex: 100,
-              fontSize: "clamp(48px,8vw,120px)",
+              fontSize: "clamp(40px,7vw,88px)",
             }}
           >
             DANIEL OSAWARU

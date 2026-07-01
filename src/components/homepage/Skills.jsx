@@ -33,7 +33,7 @@ export default function Skill() {
   ];
 
   return (
-    <section id="skills" className="my-[10%]" aria-label="skills">
+    <section id="skills" className="my-24 md:my-32" aria-label="skills">
       <Heading title="skills" />
       <div className="space-y-14">
         <Skills

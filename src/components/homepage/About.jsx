@@ -51,13 +51,13 @@ export default function About() {
           <div className="w-full space-y-4 2xl:space-y-10">
             <h3
               ref={heading}
-              className="translate-y-10 text-heading-3 font-semibold leading-tight opacity-0 2xl:text-7xl"
+              className="translate-y-10 text-heading-3 font-semibold leading-tight opacity-0"
             >
               A brief intro, who am I?
             </h3>
             <p
               ref={body}
-              className=" text-body-0 translate-y-10 opacity-0 2xl:text-2xl"
+              className=" text-body-2 translate-y-10 opacity-0"
             >
               I am a software developer and data science master’s student based
               in Tempe, Arizona, born and raised in Toronto, Canada.

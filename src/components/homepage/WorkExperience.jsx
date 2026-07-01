@@ -62,7 +62,11 @@ export default function WorkExperience() {
   ];
 
   return (
-    <section id="experience" className="my-[10%]" aria-label="work experience">
+    <section
+      id="experience"
+      className="my-24 md:my-32"
+      aria-label="work experience"
+    >
       <Heading title="work experience" />
       <div className="space-y-14">
         <Experience description={description00} items={experience00} />

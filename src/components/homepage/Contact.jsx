@@ -113,7 +113,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="my-[10%] overflow-hidden"
+      className="my-24 md:my-32 overflow-hidden"
       aria-label="contact me"
     >
       <Heading title="Contact" />
@@ -124,13 +124,13 @@ export default function Contact() {
         <div className="col-span-4">
           <h3
             ref={heading}
-            className="max-w-lg translate-y-10 text-heading-3 font-semibold leading-tight opacity-0 2xl:max-w-3xl 2xl:text-7xl"
+            className="max-w-lg translate-y-10 text-heading-3 font-semibold leading-tight opacity-0 2xl:max-w-3xl"
           >
             Get in touch
           </h3>
           <p
             ref={body}
-            className="mt-4 max-w-md translate-y-10 text-body-2 text-accent-100 opacity-0 2xl:max-w-2xl 2xl:text-4xl"
+            className="mt-4 max-w-md translate-y-10 text-body-2 text-accent-100 opacity-0 2xl:max-w-2xl"
           >
             I&apos;m always open to feedback, collaboration, or simply
             exchanging stories and ideas. Reach out anytime!
@@ -229,10 +229,10 @@ export default function Contact() {
         </div>
         <div className="col-span-2 grid grid-cols-1 gap-x-4 gap-y-8 text-accent-300 sm:grid-cols-2 sm:gap-y-0 md:grid-cols-1">
           <div className="space-y-3 ">
-            <h4 className="text-body-1 font-semibold 2xl:text-4xl">
+            <h4 className="text-body-1 font-semibold">
               Contact Details
             </h4>
-            <div className="flex flex-col space-y-3 text-body-2 2xl:text-3xl ">
+            <div className="flex flex-col space-y-3 text-body-2 ">
               <button
                 type="button"
                 onClick={handleCopyEmail}
@@ -256,8 +256,8 @@ export default function Contact() {
             </div>
           </div>
           <div className="space-y-3 ">
-            <h4 className="text-body-1 font-semibold 2xl:text-4xl">Links</h4>
-            <div className="space-y-3 text-body-2 2xl:text-3xl">
+            <h4 className="text-body-1 font-semibold">Links</h4>
+            <div className="space-y-3 text-body-2">
               <a
                 href="https://github.com/dosawaru"
                 className="group flex items-center space-x-2"
@@ -308,8 +308,8 @@ export default function Contact() {
             </div>
           </div>
           <div className="space-y-3 ">
-            <h4 className="text-body-1 font-semibold 2xl:text-4xl">Location</h4>
-            <div className="space-y-2 text-body-2 2xl:text-3xl">
+            <h4 className="text-body-1 font-semibold">Location</h4>
+            <div className="space-y-2 text-body-2">
               <p>
                 Tempe, Arizona <br></br>
                 {time}

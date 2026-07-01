@@ -3,7 +3,7 @@ export default function Role({ forwardedRef }) {
     <section
       ref={forwardedRef}
       id="goal"
-      className="nav-change my-20 flex select-none flex-col items-center justify-center overflow-hidden py-10 md:my-[12%]"
+      className="nav-change my-20 flex select-none flex-col items-center justify-center overflow-hidden py-10 md:my-32"
       aria-label=""
     >
       <div className="flex w-full items-center space-x-20">
