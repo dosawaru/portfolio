@@ -57,7 +57,7 @@ export default function About() {
             </h3>
             <p
               ref={body}
-              className=" translate-y-10 text-body-1 opacity-0 2xl:text-4xl"
+              className=" text-body-0 translate-y-10 opacity-0 2xl:text-2xl"
             >
               I am a software developer and data science master’s student based
               in Tempe, Arizona, born and raised in Toronto, Canada.
@@ -70,7 +70,7 @@ export default function About() {
               look to help create solutions that not only solve problems for
               everyday people but also enhance user experiences and drive
               innovation (e.g. the governance tool I built at CIBC as a software
-              developer intern!).
+              developer intern).
               <br></br>
               <br></br>
               Outside of coding and technology, I enjoy keeping up with sports,
@@ -78,7 +78,7 @@ export default function About() {
               friends.
               <br></br>
               <br></br>I am currently seeking full-time opportunities starting
-              May 2026. If you have a role that aligns with my skills and
+              Fall 2026. If you have a role that aligns with my skills and
               aspirations, please feel free to reach out!
               <br></br>
               <br></br>

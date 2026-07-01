@@ -16,8 +16,32 @@ export default function Works({ forwardedRef }) {
     >
       <Heading title="Projects" />
       <div className="mt-10 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">
+        {/* Placeholder Project #1 */}
+        <div className="col-span-1 md:col-span-12">
+          <Projects
+            link="#"
+            img={xray}
+            alt="Placeholder Project"
+            name="Placeholder Project Title"
+            type="Placeholder Category"
+            year="2026"
+            tools="Tool • Tool • Tool"
+          />
+        </div>
+        {/* Project: Phishing Email Detection */}
+        <div className="col-span-1 pt-0 md:col-span-7 md:pt-8">
+          <Projects
+            link="https://github.com/dosawaru/Phishing-Email-Detection"
+            img="https://github.com/user-attachments/assets/f2436c2c-b3f9-47d7-97df-2552c83a6bf5"
+            alt="Phishing Email Detection word cloud comparison"
+            name="Phishing Email Detection"
+            type="Machine Learning • NLP • Data Science"
+            year="2026"
+            tools="Python • Scikit-Learn • Pandas"
+          />
+        </div>
         {/* Project #1 */}
-        <div className=" col-span-1 md:col-span-12">
+        <div className="col-span-1 pt-0 md:col-span-5 md:pt-24">
           <Projects
             link="https://docs.google.com/presentation/d/1J95lv-R2zgS10_N8oHHeq3xav9mpubPrwWHLrwm-cG4/edit?usp=sharing"
             img={xray}
@@ -40,7 +64,7 @@ export default function Works({ forwardedRef }) {
             tools="JavaScript • Python • D3.js"
           />
         </div>
-        <div className="col-span-1 pt-0 md:col-span-5 md:pt-80">
+        <div className="col-span-1 pt-0 md:col-span-5 md:pt-[230px]">
           <Projects
             link="https://github.com/dosawaru/task-management"
             img={task}
@@ -49,6 +73,7 @@ export default function Works({ forwardedRef }) {
             type="Web Design • Frontend Development"
             year="2024"
             tools="TypeScript • TailwindCSS • JavaScript • Figma"
+            imgClass="max-h-[300px] w-full object-cover"
           />
         </div>
         <div className="col-span-1 h-fit pt-0 md:col-span-8 md:pt-20">

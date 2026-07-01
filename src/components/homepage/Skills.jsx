@@ -3,32 +3,32 @@ import Heading from "../ui/Heading";
 
 export default function Skill() {
   const mlData = [
-    "NumPy",
-    "SciPy",
+    "Gemini API",
+    "LLMs & Voice AI",
     "Pandas",
-    "PyTorch",
+    "NumPy",
     "Scikit-learn",
-    "MySQL",
+    "PostgreSQL",
     "ML & Data",
   ];
 
   const languages = [
+    "TypeScript",
     "Python",
     "JavaScript",
     "SQL",
     "Java",
     "Bash",
-    "C",
     "Languages",
   ];
 
   const webSystems = [
-    "React/Next.js",
+    "React",
     "Flutter",
+    "Supabase",
+    "Vercel",
     "Node.js",
-    "Rest APIs",
-    "Docker & Kubernetes",
-    "Azure/AWS",
+    "Docker & K8s",
     "Web & Systems",
   ];
 
@@ -38,17 +38,17 @@ export default function Skill() {
       <div className="space-y-14">
         <Skills
           title="the languages I speak"
-          description="I’m a big believer in using the right tool for the job. Whether it’s the flexibility of Python and JavaScript, the structure of Java and C, or the efficiency of Bash and SQL, I enjoy diving into the syntax that solves the problem at hand."
+          description="I’m a big believer in using the right tool for the job. Whether it’s the strict typing of TypeScript and Java, the flexibility of Python, or the efficiency of Bash and SQL, I enjoy diving into the syntax that solves the problem at hand."
           items={languages}
         />
         <Skills
           title="my digital toolbox"
-          description="I build for the modern web using React, Next.js, and Node.js, and I rely on Docker and Azure to keep things running smoothly. For me, it’s not just about writing code, it’s about architecting systems that are scalable, efficient, and user-friendly."
+          description="I build and ship full-stack applications for modern web and mobile. Using frameworks like React and Flutter, paired with Supabase and Vercel, I focus on architecting scalable, user-friendly systems from the ground up and taking them all the way to the App Store."
           items={webSystems}
         />
         <Skills
           title="data & intelligence"
-          description="Data only matters if you can make sense of it and information can be extracted from it. I use the NumPy/Pandas ecosystem and Scikit-learn to pull insights out of the noise. I’m constantly experimenting here, bridging the gap between raw numbers and meaningful predictions."
+          description="Data only matters if you can extract meaning and build intelligent experiences from it. I blend traditional ML tools like the Pandas ecosystem with modern AI integrations, including the Gemini API and voice-driven architectures, to bridge the gap between raw data and dynamic user experiences."
           items={mlData}
         />
       </div>

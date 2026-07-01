@@ -310,7 +310,7 @@ export default function Hero() {
           Looking for Full-Time Opportunities
         </p>
         <p className="text-4xl font-extrabold md:text-5xl lg:text-6xl">
-          May 2026
+          Fall 2026
         </p>
       </div>
     </section>

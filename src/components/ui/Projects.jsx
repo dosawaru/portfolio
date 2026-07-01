@@ -1,4 +1,4 @@
-export default function Projects({ name, img, alt, type, link, year, tools }) {
+export default function Projects({ name, img, alt, type, link, year, tools, imgClass = "" }) {
   return (
     <div>
       <a
@@ -8,7 +8,7 @@ export default function Projects({ name, img, alt, type, link, year, tools }) {
         className="img group inline-block overflow-hidden duration-200 ease-linear hover:rounded-3xl"
       >
         <img
-          className="w-screen duration-700 ease-in-out group-hover:scale-105"
+          className={`w-screen duration-700 ease-in-out group-hover:scale-105 ${imgClass}`}
           src={img}
           alt={alt}
           width="800"
@@ -16,9 +16,9 @@ export default function Projects({ name, img, alt, type, link, year, tools }) {
         />
       </a>
       <div className="mt-4">
-        <div className="flex space-x-2 mb-3">
-            <p className="rounded-full bg-transparent border border-secondary-600 flex justify-center items-center px-4 py-1 text-secondary-600 text-body-4 2xl:text-3xl">{year}</p>
-            <p className="rounded-full bg-transparent border border-secondary-600 flex justify-center items-center px-4 py-1 text-secondary-600 text-body-4 2xl:text-3xl">{tools}</p>
+        <div className="flex flex-wrap items-stretch gap-2 mb-3">
+            <p className="rounded-full bg-transparent border border-secondary-600 flex justify-center items-center px-5 py-1.5 text-secondary-600 text-body-4 2xl:text-3xl">{year}</p>
+            <p className="rounded-full bg-transparent border border-secondary-600 flex justify-center items-center px-5 py-1.5 text-secondary-600 text-body-4 2xl:text-3xl leading-relaxed">{tools}</p>
         </div>
         <div className="2xl:space-y-3">
 
