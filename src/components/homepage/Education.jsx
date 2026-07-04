@@ -9,7 +9,7 @@ const schools = [
     location: "Tempe, AZ",
     degree: "M.S. in Data Science, Analytics, and Engineering",
     gpa: "3.6",
-    dates: "Jan 2025 — Dec 2026",
+    dates: "Jan 2025 — Present",
     courses: [
       "Data Processing at Scale",
       "Statistical Machine Learning",
@@ -49,7 +49,8 @@ export default function Education() {
     const heading = section.current?.querySelector(".heading");
 
     ScrollTrigger.create({
-      trigger: section.current?.querySelector(".section-heading") ?? section.current,
+      trigger:
+        section.current?.querySelector(".section-heading") ?? section.current,
       start: "top 550px",
       animation: gsap.to(heading, {
         opacity: 1,

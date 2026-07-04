@@ -3,6 +3,7 @@ import xray from "/src/assets/images/tuberculosis-classification.webp";
 import top100network from "/src/assets/images/top100network.webp";
 import task from "/src/assets/images/task-management.webp";
 import ebook from "/src/assets/images/ebook.webp";
+import thoughtsweep from "/src/assets/images/thoughtsweep.webp";
 
 import Projects from "../ui/Projects";
 import Heading from "../ui/Heading";
@@ -17,16 +18,15 @@ export default function Works({ forwardedRef }) {
       <Heading title="Projects" darkReadable />
       {/* Each project sits in the 12-col grid; the col-span/pt values stagger them */}
       <div className="mt-10 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">
-        {/* TODO: replace this placeholder with a real project */}
         <div className="col-span-1 md:col-span-12">
           <Projects
-            link="#"
-            img={xray}
-            alt="Placeholder Project"
-            name="Placeholder Project Title"
-            type="Placeholder Category"
+            link="https://thoughtsweep.com/"
+            img={thoughtsweep}
+            alt="Thought Sweep productivity app"
+            name="Thought Sweep"
+            type="Mobile App • AI • AWS"
             year="2026"
-            tools="Tool • Tool • Tool"
+            tools="Flutter • Gemini API • AWS"
           />
         </div>
         <div className="col-span-1 pt-0 md:col-span-7 md:pt-8">
