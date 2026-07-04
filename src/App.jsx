@@ -6,6 +6,7 @@ import NavBar from "./components/ui/NavBar";
 import Hero from "./components/homepage/Hero";
 import Role from "./components/homepage/Role";
 import About from "./components/homepage/About";
+import Education from "./components/homepage/Education";
 import Skills from "./components/homepage/Skills";
 import Works from "./components/homepage/Works";
 import WorkExperience from "./components/homepage/WorkExperience";
@@ -54,6 +55,7 @@ const App = () => {
       <NavBar sectionRefs={sectionRefs.current} /> <Hero />
       <main className="px-5 md:px-10 xl:px-20 2xl:px-28">
         <Role forwardedRef={(el) => (sectionRefs.current[0] = el)} /> <About />
+        <Education />
         <WorkExperience forwardedRef={(el) => (sectionRefs.current[1] = el)} />
         <Works forwardedRef={(el) => (sectionRefs.current[2] = el)} />
         <Skills />
