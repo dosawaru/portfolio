@@ -34,9 +34,9 @@ export default function WorkExperience() {
   ];
 
   const description00 = [
-    "- Ran daily operations and logistics for campus-wide intramural leagues, driving student engagement and wellness for over 500 participants.",
-    "- Oversaw student staff scheduling and daily performance, while actively supporting the hiring and onboarding process for new team members.",
-    "- Managed the equipment inventory and tracked replacements to ensure everything stayed fully compliant with the departmental budget.",
+    "- Coordinate and manage intramural sports for 500+ students, driving campus engagement and physical wellness",
+    "- Manage student staff scheduling, performance, and day-to-day operations also well as support hiring and onboarding process",
+    "- Maintain equipment inventory and track replacements for budget compliance",
   ];
 
   const description0 = [
