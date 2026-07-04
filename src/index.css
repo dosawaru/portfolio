@@ -85,6 +85,17 @@
   .section-heading {
     clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 100%);
   }
+
+  /* Keep section titles below the fixed nav when jumping via anchor links */
+  section[id] {
+    scroll-margin-top: 8.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 6rem;
+    }
+  }
 }
 
 @layer utilities {

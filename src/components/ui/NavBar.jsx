@@ -50,6 +50,11 @@ export default function NavBar({ sectionRefs }) {
 
   // Intercept anchor clicks so Lenis handles the scroll (with an offset for the fixed nav)
   useEffect(() => {
+    const getScrollOffset = () => {
+      const navHeight = navBar.current?.getBoundingClientRect().height ?? 96;
+      return -(navHeight + 16);
+    };
+
     function onNavClick(e) {
       const target = e.currentTarget.getAttribute("href");
       if (!target || !target.startsWith("#")) return;
@@ -59,7 +64,7 @@ export default function NavBar({ sectionRefs }) {
       e.preventDefault();
       if (lenisRef.current) {
         lenisRef.current.scrollTo(el, {
-          offset: -90,
+          offset: getScrollOffset(),
           duration: 2,
           easing: (t) => 1 - Math.pow(1 - t, 3),
         });
