@@ -24,7 +24,7 @@ export default function Works({ forwardedRef }) {
             img={thoughtsweep}
             alt="Thought Sweep productivity app"
             name="Thought Sweep"
-            type="Mobile App • AI • Cloud"
+            type="Mobile App • AI • Full Stack"
             year="2026"
             tools="Flutter • Gemini API • AWS"
           />
