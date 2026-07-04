@@ -51,10 +51,11 @@ export default function Contact() {
 
   // Keep the local clock in the contact card ticking every second
   useEffect(() => {
-    setInterval(() => {
+    const id = setInterval(() => {
       setTime(new Date().toLocaleTimeString());
     }, 1000);
-  });
+    return () => clearInterval(id);
+  }, []);
 
   // Older browsers without the clipboard API fall back to a hidden textarea
   const fallbackCopy = (text) => {
@@ -137,7 +138,7 @@ export default function Contact() {
             ref={body}
             className="mt-4 max-w-md translate-y-10 text-body-2 text-accent-100 opacity-0 2xl:max-w-2xl"
           >
-            I&apos;m always open to feedback, collaboration, or simply
+            I’m always open to feedback, collaboration, or simply
             exchanging stories and ideas. Reach out anytime!
           </p>
           <form
@@ -276,7 +277,7 @@ export default function Contact() {
               >
                 <Icon icon="mdi:github" color="#666" />
                 <div className="relative">
-                  <span>Github</span>
+                  <span>GitHub</span>
                   <span className="absolute bottom-0 left-0 h-[0.10em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
                 </div>
               </a>

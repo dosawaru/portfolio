@@ -186,7 +186,7 @@ export default function NavBar({ sectionRefs }) {
           >
             <span className="relative w-fit">
               <span className="absolute bottom-2 h-[0.15em] w-0 bg-secondary-700 opacity-90 duration-300 ease-out group-hover:w-full"></span>
-              <span>Let&apos;s Connect.</span>
+              <span>Let’s Connect.</span>
             </span>
           </a>
         </div>

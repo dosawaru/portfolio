@@ -24,7 +24,7 @@ export default function Works({ forwardedRef }) {
             img={thoughtsweep}
             alt="Thought Sweep productivity app"
             name="Thought Sweep"
-            type="Mobile App • AI • AWS"
+            type="Mobile App • AI • Cloud"
             year="2026"
             tools="Flutter • Gemini API • AWS"
           />
@@ -37,14 +37,14 @@ export default function Works({ forwardedRef }) {
             name="Phishing Email Detection"
             type="Machine Learning • NLP • Data Science"
             year="2026"
-            tools="Python • Scikit-Learn • Pandas"
+            tools="Python • scikit-learn • Pandas"
           />
         </div>
         <div className="col-span-1 pt-0 md:col-span-5 md:pt-24">
           <Projects
             link="https://docs.google.com/presentation/d/1J95lv-R2zgS10_N8oHHeq3xav9mpubPrwWHLrwm-cG4/edit?usp=sharing"
             img={xray}
-            alt="Vision Transformers for Chest X-ray Diagnosis "
+            alt="Vision Transformers for Chest X-ray Diagnosis"
             name="Vision Transformers for Chest X-ray Diagnosis"
             type="Machine Learning • Data Science • Transfer Learning"
             year="2025"
@@ -82,7 +82,7 @@ export default function Works({ forwardedRef }) {
             name="Autonomous Robot using Computer Vision and Path Planning"
             type="Robotics • Programming • Automation"
             year="2023"
-            tools="Python • Raspberry PI • BrickPi3"
+            tools="Python • Raspberry Pi • BrickPi3"
           />
         </div>
         <div className="col-span-1 h-fit md:col-span-4">

@@ -8,7 +8,7 @@ export default function Skill() {
     "LLMs & Voice AI",
     "Pandas",
     "NumPy",
-    "Scikit-learn",
+    "scikit-learn",
     "PostgreSQL",
     "ML & Data",
   ];

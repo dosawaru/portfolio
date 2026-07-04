@@ -6,36 +6,36 @@ export default function WorkExperience() {
   const experience00 = [
     "Intramural Sports Coordinator",
     "@ ASU",
-    "Aug 2025 - Present",
+    "Aug 2025 — Present",
   ];
 
   const experience0 = [
     "Computer Training Instructor",
     "@ ACCN",
-    "Jun 2024 - Aug 2024",
+    "Jun 2024 — Aug 2024",
   ];
 
   const experience1 = [
     "Contract Web Developer",
     "@ STEM Montessori Academy of Canada",
-    "Mar 2024 - Jun 2024",
+    "Mar 2024 — Jun 2024",
   ];
 
   const experience2 = [
     "Software Developer Co-op",
     "@ Canadian Imperial Bank of Commerce (CIBC)",
-    "May 2021 - Aug 2022",
+    "May 2021 — Aug 2022",
   ];
 
   const experience3 = [
     "Software Engineer Intern",
     "@ Andie-work",
-    "Sep 2020 - Jan 2021",
+    "Sep 2020 — Jan 2021",
   ];
 
   const description00 = [
     "- Coordinate and manage intramural sports for 500+ students, driving campus engagement and physical wellness",
-    "- Manage student staff scheduling, performance, and day-to-day operations also well as support hiring and onboarding process",
+    "- Manage student staff scheduling, performance, and day-to-day operations, as well as supporting the hiring and onboarding process",
     "- Maintain equipment inventory and track replacements for budget compliance",
   ];
 
@@ -65,7 +65,7 @@ export default function WorkExperience() {
   return (
     <section
       id="experience"
-      className="my-24 md:my-32"
+      className="my-24 overflow-hidden md:my-32"
       aria-label="work experience"
     >
       <Heading title="work experience" />

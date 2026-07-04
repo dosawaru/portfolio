@@ -316,14 +316,15 @@ export default function Hero() {
       {/* Social links: a row at the bottom on mobile, a side column on desktop */}
       <div
         className="absolute bottom-1 left-1/2 z-10 flex -translate-x-1/2 translate-y-2/3 flex-row items-center space-x-4 
-       md:bottom-8 md:bottom-auto md:left-8 md:left-auto md:right-8 md:top-1/2 
+       md:bottom-auto md:left-auto md:right-8 md:top-1/2 
        md:-translate-y-1/2 md:translate-x-0 md:flex-col md:space-x-0 md:space-y-4"
       >
         <a
           href="https://github.com/dosawaru"
           target="_blank"
+          rel="noreferrer"
           className="hover-grow flex h-11 w-11 items-center justify-center rounded bg-transparent text-secondary-600"
-          aria-label="Github"
+          aria-label="GitHub"
         >
           <svg
             width="20"
@@ -338,6 +339,7 @@ export default function Hero() {
         <a
           href="https://www.linkedin.com/in/daniel-osawaru/"
           target="_blank"
+          rel="noreferrer"
           className="hover-grow flex h-10 w-10 items-center justify-center rounded bg-transparent text-secondary-600"
           aria-label="LinkedIn"
         >
