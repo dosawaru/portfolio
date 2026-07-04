@@ -25,21 +25,27 @@ export default function NavBar({ sectionRefs }) {
   useEffect(() => {
     const lenis = new Lenis();
     lenisRef.current = lenis;
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    const rafId = requestAnimationFrame(raf);
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const update = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    ScrollTrigger.refresh();
+
     return () => {
-      cancelAnimationFrame(rafId);
+      lenis.off("scroll", ScrollTrigger.update);
+      gsap.ticker.remove(update);
+      gsap.ticker.lagSmoothing(500, 33);
       lenis.destroy();
       lenisRef.current = null;
     };
   }, []);
 
-  // Smooth-scroll for nav links without changing the page's normal scroll behavior.
   useEffect(() => {
-    // handler for clicks on anchor links that point to in-page sections
     function onNavClick(e) {
       const target = e.currentTarget.getAttribute("href");
       if (!target || !target.startsWith("#")) return;
@@ -47,7 +53,6 @@ export default function NavBar({ sectionRefs }) {
       const el = document.getElementById(id) || document.querySelector(target);
       if (!el) return;
       e.preventDefault();
-      // Prefer Lenis for a smooth, slower easing to the target section.
       if (lenisRef.current) {
         lenisRef.current.scrollTo(el, {
           offset: -90,
@@ -59,7 +64,6 @@ export default function NavBar({ sectionRefs }) {
       }
     }
 
-    // collect anchor elements inside this navbar
     const navEl = navBar.current;
     if (!navEl) return;
     const anchors = navEl.querySelectorAll('a[href^="#"]');
@@ -80,16 +84,13 @@ export default function NavBar({ sectionRefs }) {
   });
 
   useEffect(() => {
-    // Only the Projects ("works") section inverts the page to the dark theme,
-    // for a single clean transition that flips right as it reaches the nav.
     const section = sectionRefs.find((s) => s && s.id === "works");
     if (!section) return;
 
     const trigger = ScrollTrigger.create({
       trigger: section,
-      start: "top 35%", // flip on early, as the section rises into view
-      end: "bottom 40%", // flip off early, before it fully leaves
-      // markers: true,
+      start: "top 35%",
+      end: "bottom 40%",
       animation: gsap
         .timeline({ defaults: { duration: 0.8, ease: "power2.out" } })
         .to(navBar.current, { color: "#DDDDD5", backgroundColor: "#0E0E0C" })
@@ -166,7 +167,6 @@ export default function NavBar({ sectionRefs }) {
         </a>
       </div>
       <nav className="z-50 font-grotesk text-body-3">
-        {/* Full nav row: shown once the links fit without overlapping the logo */}
         <div className="hidden items-center space-x-4 text-sm lg:flex xl:space-x-7 xl:text-base">
           {navLinks.map((link) => (
             <a key={link.href} href={link.href} className="group relative">
@@ -186,7 +186,6 @@ export default function NavBar({ sectionRefs }) {
           </a>
         </div>
 
-        {/* Hamburger: shown until the full nav fits */}
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
@@ -213,7 +212,6 @@ export default function NavBar({ sectionRefs }) {
         </button>
       </nav>
 
-      {/* Drop-down menu (mobile / medium widths) */}
       <div
         ref={menu}
         id="mobile-menu"

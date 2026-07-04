@@ -22,10 +22,12 @@ export default function Projects({ name, img, alt, type, link, year, tools, imgC
         </div>
         <div className="2xl:space-y-3">
 
-        <h3 className="text-works-title font-medium uppercase text-primary-200">
+        <h3 className="text-works-title font-medium uppercase text-accent-400 transition-colors duration-300 [.theme-dark_&]:text-primary-200">
           {name}
         </h3>
-        <p className="text-body-2 font-light text-primary-400">{type}</p>
+        <p className="text-body-2 font-light text-accent-200 transition-colors duration-300 [.theme-dark_&]:text-primary-400">
+          {type}
+        </p>
         </div>
       </div>
     </div>

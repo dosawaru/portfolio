@@ -9,10 +9,17 @@ const GOAL_TEXT =
 
 export default function Role({ forwardedRef }) {
   const headingRef = useRef(null);
+  const sectionRef = useRef(null);
+
+  const setSectionRef = (el) => {
+    sectionRef.current = el;
+    if (typeof forwardedRef === "function") forwardedRef(el);
+    else if (forwardedRef) forwardedRef.current = el;
+  };
 
   useEffect(() => {
     const words = headingRef.current?.querySelectorAll(".role-word");
-    if (!words || !words.length) return;
+    if (!words || !words.length || !sectionRef.current) return;
 
     const anim = gsap.fromTo(
       words,
@@ -22,10 +29,15 @@ export default function Role({ forwardedRef }) {
         ease: "none",
         stagger: 0.4,
         scrollTrigger: {
-          trigger: headingRef.current,
-          start: "top 80%",
-          end: "top 25%",
+          trigger: sectionRef.current,
+          start: "center center",
+          end: "+=100%",
+          pin: true,
+          pinSpacing: true,
           scrub: true,
+          // Pinned triggers must refresh before triggers below them so their
+          // injected pin-space is accounted for in the others' positions.
+          refreshPriority: 1,
         },
       },
     );
@@ -38,9 +50,9 @@ export default function Role({ forwardedRef }) {
 
   return (
     <section
-      ref={forwardedRef}
+      ref={setSectionRef}
       id="goal"
-      className="nav-change my-20 flex select-none flex-col items-center justify-center overflow-hidden py-10 md:my-32"
+      className="nav-change flex select-none flex-col items-center justify-center py-32 md:py-44"
       aria-label="my goal"
     >
       <div className="flex w-full items-center space-x-20">
