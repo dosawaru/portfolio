@@ -2,44 +2,68 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import { useRef, useEffect } from "react";
 
-export default function Experience({ description, items }) {
+export default function Experience({
+  title,
+  description,
+  items,
+  index,
+  skills = false,
+}) {
   const experiences = useRef(null);
   const body = useRef(null);
   const job = useRef(null);
   const line = useRef(null);
+  const number = useRef(null);
 
   // Reveal the text and draw the divider line when scrolled into view
   useEffect(() => {
+    const tl = gsap.timeline();
+
+    tl.to(
+      body.current,
+      { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
+      0.2,
+    );
+
+    if (skills && number.current) {
+      // Skills: fly the big index number in from the right
+      gsap.set(number.current, { autoAlpha: 0, right: -120 });
+      tl.to(
+        number.current,
+        { autoAlpha: 1, right: 0, ease: "power4.out", duration: 1.25 },
+        0.2,
+      );
+    } else if (line.current) {
+      tl.to(
+        line.current,
+        { width: "100%", ease: "power4.inOut", duration: 1.5 },
+        0.2,
+      );
+    }
+
+    tl.to(
+      job.current,
+      { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
+      0.5,
+    );
+
     ScrollTrigger.create({
       trigger: experiences.current,
       start: "150px bottom",
-      animation: gsap
-        .timeline()
-        .to(
-          body.current,
-          { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0.2
-        )
-        .to(
-          line.current,
-          { width: "100%", ease: "power4.inOut", duration: 1.5 },
-          0.2
-        )
-        .to(
-          job.current,
-          { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0.5
-        ),
-
+      animation: tl,
       toggleActions: "play none none none",
     });
     ScrollTrigger.refresh();
-  }, [experiences]);
+  }, [experiences, skills]);
 
   return (
     <div
       ref={experiences}
-      className=" mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-24"
+      className={`mt-10 grid grid-cols-1 gap-5 ${
+        skills
+          ? "md:grid-cols-[auto_1fr] md:gap-12 lg:gap-16"
+          : "md:grid-cols-2 md:gap-24"
+      }`}
     >
       <div
         ref={job}
@@ -51,7 +75,7 @@ export default function Experience({ description, items }) {
               key={index}
               className={`font-general text-special font-bold transition-colors duration-300 ${
                 index === items.length - 1
-                  ? "mt-3 text-lg text-accent-300 sm:text-base [.theme-dark_&]:text-secondary-100"
+                  ? "mt-3 text-lg text-accent-200 sm:text-base [.theme-dark_&]:text-secondary-100"
                   : ""
               }`}
             >
@@ -60,8 +84,34 @@ export default function Experience({ description, items }) {
           );
         })}
       </div>
-      <div className="space-y-6">
-        <div className="space-y-3 2xl:space-y-10">
+      <div
+        className={
+          skills
+            ? "relative flex flex-col justify-center space-y-5 md:border-l md:border-accent-100/40 md:pl-10 lg:pl-16"
+            : "space-y-6"
+        }
+      >
+        {skills && index != null && (
+          <span
+            ref={number}
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 right-0 select-none font-general text-[8rem] font-extrabold leading-[0.8] text-accent-100/20 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:text-[9rem] lg:text-[12rem]"
+          >
+            {String(index).padStart(2, "0")}
+          </span>
+        )}
+        {skills && title && (
+          <h3 className="relative z-10 font-general text-2xl font-bold capitalize leading-tight text-accent-300 sm:text-3xl [.theme-dark_&]:text-secondary-100">
+            {title}
+          </h3>
+        )}
+        <div
+          className={
+            skills
+              ? "relative z-10 space-y-3 2xl:space-y-10"
+              : "space-y-3 2xl:space-y-10"
+          }
+        >
           <div
             ref={body}
             className="max-w-md translate-y-10 text-body-1 opacity-0 transition-colors duration-300 xl:max-w-2xl [.theme-dark_&]:text-secondary-200"
@@ -82,7 +132,7 @@ export default function Experience({ description, items }) {
                         </span>
                       ) : (
                         <span key={idx}>{part}</span>
-                      )
+                      ),
                     )}
                   </p>
                 );
@@ -92,10 +142,12 @@ export default function Experience({ description, items }) {
             )}
           </div>
         </div>
-        <div
-          ref={line}
-          className="h-1 w-0 bg-accent-100 opacity-50 md:hidden"
-        ></div>
+        {!skills && (
+          <div
+            ref={line}
+            className="h-1 w-0 bg-accent-100 opacity-50 md:hidden"
+          ></div>
+        )}
       </div>
     </div>
   );
