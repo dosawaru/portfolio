@@ -1,4 +1,5 @@
 export default function Footer() {
+  // Smooth-scroll back to the hero, falling back to the top of the page
   function toTop() {
     const el = document.getElementById("hero");
     if (el && el.scrollIntoView) {

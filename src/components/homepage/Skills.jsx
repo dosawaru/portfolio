@@ -2,6 +2,7 @@ import Skills from "../ui/Experience";
 import Heading from "../ui/Heading";
 
 export default function Skill() {
+  // Last item in each list is the category label (Experience styles it differently)
   const mlData = [
     "Gemini API",
     "LLMs & Voice AI",

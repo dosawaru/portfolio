@@ -10,6 +10,7 @@ export default function About() {
   const heading = useRef(null);
   const body = useRef(null);
 
+  // Fade the heading then the body text in as the section enters the viewport
   useEffect(() => {
     ScrollTrigger.create({
       trigger: aboutSection.current,

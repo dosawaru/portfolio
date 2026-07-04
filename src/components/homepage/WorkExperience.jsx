@@ -2,6 +2,7 @@ import Experience from "../ui/Experience";
 import Heading from "../ui/Heading";
 
 export default function WorkExperience() {
+  // Each role: [title, company, dates]. Paired with a matching description list below.
   const experience00 = [
     "Intramural Sports Coordinator",
     "@ ASU",

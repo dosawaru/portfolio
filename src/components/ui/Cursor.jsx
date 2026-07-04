@@ -1,15 +1,16 @@
 import { useEffect, useState, useRef } from "react";
 import { gsap } from "gsap";
 
+// Custom cursor: a small dot that grows into an arrow when hovering images
 export default function Cursor() {
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const curs = useRef(null);
   const svg = useRef(null);
 
   useEffect(() => {
-    // TODO Learn useContext and useRef here
     const images = document.querySelectorAll(".img");
 
+    // Grow the dot and reveal the arrow icon, paused until we hover an image
     const tl = gsap.timeline({ paused: true });
 
     tl.to(curs.current, { height: "112px", width:"112px", ease: "expo.inout" }).to(
@@ -25,13 +26,15 @@ export default function Cursor() {
 
       img.addEventListener("mouseleave", function () {
         tl.reverse();
+        // Reset back to the small dot once the shrink animation finishes
         tl.eventCallback("onReverseComplete", function () {
-          gsap.set(svg.current, { opacity: 0 }); // Hide the SVG element
-          gsap.set(curs.current, { height: "12px", width:"12px" }); // Hide the SVG element
+          gsap.set(svg.current, { opacity: 0 });
+          gsap.set(curs.current, { height: "12px", width:"12px" });
         });
       });
     });
 
+    // Follow the mouse position
     function moveCursor(e) {
       setCursor({ x: e.clientX, y: e.clientY });
     }

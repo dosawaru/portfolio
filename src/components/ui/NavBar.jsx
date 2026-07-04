@@ -4,6 +4,7 @@ import Lenis from "@studio-freight/lenis";
 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+// Anchor links shown in the nav; each points to a section id on the page
 const navLinks = [
   { href: "#about", label: "about" },
   { href: "#education", label: "education" },
@@ -22,12 +23,14 @@ export default function NavBar({ sectionRefs }) {
   const [menuOpen, setMenuOpen] = useState(false);
   gsap.registerPlugin(ScrollTrigger);
 
+  // Set up Lenis smooth scrolling and keep it in sync with GSAP's ScrollTrigger
   useEffect(() => {
     const lenis = new Lenis();
     lenisRef.current = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
 
+    // Drive Lenis off GSAP's ticker so both use the same animation loop
     const update = (time) => {
       lenis.raf(time * 1000);
     };
@@ -45,6 +48,7 @@ export default function NavBar({ sectionRefs }) {
     };
   }, []);
 
+  // Intercept anchor clicks so Lenis handles the scroll (with an offset for the fixed nav)
   useEffect(() => {
     function onNavClick(e) {
       const target = e.currentTarget.getAttribute("href");
@@ -74,6 +78,7 @@ export default function NavBar({ sectionRefs }) {
     };
   }, []);
 
+  // Slide the nav bar down from off-screen on load
   useEffect(() => {
     tl.to(navBar.current, {
       y: 0,
@@ -83,6 +88,7 @@ export default function NavBar({ sectionRefs }) {
     });
   });
 
+  // Switch to the dark theme while the "works" section is on screen
   useEffect(() => {
     const section = sectionRefs.find((s) => s && s.id === "works");
     if (!section) return;
@@ -185,6 +191,7 @@ export default function NavBar({ sectionRefs }) {
           </a>
         </div>
 
+        {/* Hamburger button (mobile) that morphs into an X when open */}
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
@@ -219,6 +226,7 @@ export default function NavBar({ sectionRefs }) {
         }`}
       >
         <div className="flex flex-col items-end space-y-4 px-5 pb-6 pt-2 text-right font-grotesk text-body-3">
+          {/* Links stagger in when opening and out in reverse when closing */}
           {[...navLinks, { href: "#contact", label: "contact" }].map(
             (link, index, arr) => (
               <a

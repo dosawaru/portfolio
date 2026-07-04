@@ -1,6 +1,8 @@
+// Reusable project card: image links out, with year/tools tags and a title below
 export default function Projects({ name, img, alt, type, link, year, tools, imgClass = "" }) {
   return (
     <div>
+      {/* "img" class is what the custom Cursor watches to grow on hover */}
       <a
         target="_blank"
         rel="noreferrer"

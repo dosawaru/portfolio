@@ -15,8 +15,9 @@ export default function Works({ forwardedRef }) {
       className="nav-change my-24 overflow-hidden md:my-32"
     >
       <Heading title="Projects" />
+      {/* Each project sits in the 12-col grid; the col-span/pt values stagger them */}
       <div className="mt-10 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">
-        {/* Placeholder Project #1 */}
+        {/* TODO: replace this placeholder with a real project */}
         <div className="col-span-1 md:col-span-12">
           <Projects
             link="#"
@@ -28,7 +29,6 @@ export default function Works({ forwardedRef }) {
             tools="Tool • Tool • Tool"
           />
         </div>
-        {/* Project: Phishing Email Detection */}
         <div className="col-span-1 pt-0 md:col-span-7 md:pt-8">
           <Projects
             link="https://github.com/dosawaru/Phishing-Email-Detection"
@@ -40,7 +40,6 @@ export default function Works({ forwardedRef }) {
             tools="Python • Scikit-Learn • Pandas"
           />
         </div>
-        {/* Project #1 */}
         <div className="col-span-1 pt-0 md:col-span-5 md:pt-24">
           <Projects
             link="https://docs.google.com/presentation/d/1J95lv-R2zgS10_N8oHHeq3xav9mpubPrwWHLrwm-cG4/edit?usp=sharing"
@@ -52,7 +51,6 @@ export default function Works({ forwardedRef }) {
             tools="Python • PyTorch • TensorFlow"
           />
         </div>
-        {/* Project #2 */}
         <div className="col-span-1 pt-0 md:col-span-7 md:pt-16">
           <Projects
             link="https://github.com/dosawaru/InstagramTop100Network"

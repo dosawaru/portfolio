@@ -22,8 +22,10 @@ ReactGA.initialize(MEASUREMENT_ID, { gtagOptions: { debug_mode: true } });
 const App = () => {
   gsap.registerPlugin(ScrollTrigger);
 
+  // Refs handed down to sections so the NavBar can react to their scroll position
   const sectionRefs = useRef([]);
 
+  // Fade each section heading up into place as it scrolls into view
   useEffect(() => {
     const sectionHeadings = document.querySelectorAll(".section-heading");
     sectionHeadings.forEach((heading) => {

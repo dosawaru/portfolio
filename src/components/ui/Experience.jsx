@@ -8,6 +8,7 @@ export default function Experience({ description, items }) {
   const job = useRef(null);
   const line = useRef(null);
 
+  // Reveal the text and draw the divider line when scrolled into view
   useEffect(() => {
     ScrollTrigger.create({
       trigger: experiences.current,
@@ -67,7 +68,7 @@ export default function Experience({ description, items }) {
           >
             {Array.isArray(description) ? (
               description.map((line, i) => {
-                // Split the line into text and numeric tokens (e.g. 30%, 2,000+, 95%)
+                // Pull out numbers like 30%, 2,000+ or 95% so we can bold them
                 const numberTokenRegex = /^\d{1,3}(?:[,\d]*)(?:\+|%)?$/;
                 const splitRegex = /(\b\d{1,3}(?:[,\d]*)(?:\+|%)?)/g;
                 const parts = line.split(splitRegex).filter(Boolean);

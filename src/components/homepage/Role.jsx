@@ -11,12 +11,14 @@ export default function Role({ forwardedRef }) {
   const headingRef = useRef(null);
   const sectionRef = useRef(null);
 
+  // Keep our own ref while also passing the node up to the parent's forwardedRef
   const setSectionRef = (el) => {
     sectionRef.current = el;
     if (typeof forwardedRef === "function") forwardedRef(el);
     else if (forwardedRef) forwardedRef.current = el;
   };
 
+  // Pin the section and darken each word one by one as the user scrolls through
   useEffect(() => {
     const words = headingRef.current?.querySelectorAll(".role-word");
     if (!words || !words.length || !sectionRef.current) return;
@@ -59,6 +61,7 @@ export default function Role({ forwardedRef }) {
           aria-label={GOAL_TEXT}
           className="text-[clamp(2rem,5vw,6rem)] font-medium leading-[1.20em] text-secondary-400 md:leading-[1.08em]"
         >
+          {/* Split into words so each can be colored individually during scroll */}
           {GOAL_TEXT.split(" ").map((word, i) => (
             <span key={i} aria-hidden="true" className="role-word">
               {word}{" "}
