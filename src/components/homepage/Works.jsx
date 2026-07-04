@@ -14,7 +14,7 @@ export default function Works({ forwardedRef }) {
       id="works"
       className="nav-change my-24 overflow-hidden md:my-32"
     >
-      <Heading title="Projects" />
+      <Heading title="Projects" darkReadable />
       {/* Each project sits in the 12-col grid; the col-span/pt values stagger them */}
       <div className="mt-10 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">
         {/* TODO: replace this placeholder with a real project */}
