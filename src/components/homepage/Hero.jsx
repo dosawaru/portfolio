@@ -27,11 +27,11 @@ export default function Hero() {
   };
 
   const roles = [
-    "Aspiring Data Scientist",
-    "Student of Machine Learning",
-    "Shipping Full-Stack Apps",
-    "Turning Data into Insight",
-    "Data-Driven Developer & Engineer",
+    "Data Scientist & Engineer",
+    "Full-Stack Software Engineer",
+    "Machine Learning Developer",
+    "Shipping Intelligent Applications",
+    "Turning Complex Data into Insight",
   ];
 
   const terminalBackground = "#1a1a1a"; // A dark gray/black for a terminal
@@ -54,10 +54,24 @@ export default function Hero() {
 
     // Use explicit fromTo animations with small delays so final opacity is guaranteed to 1
     if (nameRef.current) {
+      const chars = nameRef.current.querySelectorAll(".hero-char");
       gsap.fromTo(
-        nameRef.current,
-        { y: 80, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.4, ease: "power4.out", delay: 0 },
+        chars,
+        {
+          yPercent: -320,
+          opacity: 0,
+          scaleY: 2.6,
+          filter: "blur(6px)",
+        },
+        {
+          yPercent: 0,
+          opacity: 1,
+          scaleY: 1,
+          filter: "blur(0px)",
+          duration: 1.1,
+          ease: "power3.out",
+          stagger: 0.07,
+        },
       );
     }
     if (introRef.current) {
@@ -103,14 +117,25 @@ export default function Hero() {
         <div className="mb-6 w-full">
           <h1
             ref={nameRef}
+            aria-label="Daniel Osawaru"
             className="w-full whitespace-normal text-center font-extrabold uppercase leading-tight tracking-tight"
             style={{
               color: "#000",
               zIndex: 100,
               fontSize: "clamp(40px,7vw,88px)",
+              perspective: "800px",
             }}
           >
-            DANIEL OSAWARU
+            {"DANIEL OSAWARU".split("").map((char, i) => (
+              <span
+                key={i}
+                aria-hidden="true"
+                className="hero-char inline-block"
+                style={{ transformOrigin: "50% 100%" }}
+              >
+                {char === " " ? "\u00A0" : char}
+              </span>
+            ))}
           </h1>
         </div>
 

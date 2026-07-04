@@ -14,7 +14,9 @@ try {
 
 export default function Contact() {
   const [time, setTime] = useState(new Date().toLocaleTimeString());
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(null);
+
+  const emails = ["dosawaru@gmail.com", "dosawaru@asu.edu"];
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState(false);
 
@@ -33,12 +35,12 @@ export default function Contact() {
         .to(
           heading.current,
           { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0
+          0,
         )
         .to(
           body.current,
           { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0.2
+          0.2,
         ),
 
       toggleActions: "play none none none",
@@ -69,8 +71,7 @@ export default function Contact() {
     }
   };
 
-  const handleCopyEmail = async () => {
-    const email = "dosawaru@gmail.com";
+  const handleCopyEmail = async (email) => {
     let ok = false;
     if (navigator?.clipboard && navigator.clipboard.writeText) {
       try {
@@ -84,8 +85,8 @@ export default function Contact() {
     }
 
     if (ok) {
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
+      setCopiedEmail(email);
+      setTimeout(() => setCopiedEmail(null), 2000);
     }
   };
 
@@ -113,7 +114,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="my-24 md:my-32 overflow-hidden"
+      className="my-24 overflow-hidden md:my-32"
       aria-label="contact me"
     >
       <Heading title="Contact" />
@@ -229,30 +230,34 @@ export default function Contact() {
         </div>
         <div className="col-span-2 grid grid-cols-1 gap-x-4 gap-y-8 text-accent-300 sm:grid-cols-2 sm:gap-y-0 md:grid-cols-1">
           <div className="space-y-3 ">
-            <h4 className="text-body-1 font-semibold">
-              Contact Details
-            </h4>
+            <h4 className="text-body-1 font-semibold">Contact Details</h4>
             <div className="flex flex-col space-y-3 text-body-2 ">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="group relative w-fit cursor-none"
-                aria-label="Copy email to clipboard"
-              >
-                <span>dosawaru@gmail.com</span>
-                <span className="absolute bottom-0 left-0 h-[0.12em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
-                <span
-                  className={`pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 rounded bg-secondary-700 px-2 py-1 text-xs text-white transition-opacity duration-75 ${
-                    copiedEmail ? "opacity-100" : "opacity-0"
-                  }`}
-                  aria-hidden={!copiedEmail}
-                >
-                  Copied
-                </span>
-                <span className="sr-only" role="status" aria-live="polite">
-                  {copiedEmail ? "Email copied to clipboard" : ""}
-                </span>
-              </button>
+              {emails.map((address) => {
+                const copied = copiedEmail === address;
+                return (
+                  <button
+                    key={address}
+                    type="button"
+                    onClick={() => handleCopyEmail(address)}
+                    className="group relative w-fit cursor-none"
+                    aria-label="Copy email to clipboard"
+                  >
+                    <span>{address}</span>
+                    <span className="absolute bottom-0 left-0 h-[0.12em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
+                    <span
+                      className={`pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 rounded bg-secondary-700 px-2 py-1 text-xs text-white transition-opacity duration-75 ${
+                        copied ? "opacity-100" : "opacity-0"
+                      }`}
+                      aria-hidden={!copied}
+                    >
+                      Copied
+                    </span>
+                    <span className="sr-only" role="status" aria-live="polite">
+                      {copied ? "Email copied to clipboard" : ""}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
           <div className="space-y-3 ">

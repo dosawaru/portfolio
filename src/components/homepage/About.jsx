@@ -55,10 +55,7 @@ export default function About() {
             >
               A brief intro, who am I?
             </h3>
-            <p
-              ref={body}
-              className=" text-body-2 translate-y-10 opacity-0"
-            >
+            <p ref={body} className=" translate-y-10 text-body-2 opacity-0">
               I am a software developer and data science master’s student based
               in Tempe, Arizona, born and raised in Toronto, Canada.
               <br></br>
