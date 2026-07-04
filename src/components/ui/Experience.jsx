@@ -48,9 +48,9 @@ export default function Experience({ description, items }) {
           return (
             <p
               key={index}
-              className={`font-general text-special font-bold ${
+              className={`font-general text-special font-bold transition-colors duration-300 ${
                 index === items.length - 1
-                  ? "mt-3 text-lg text-accent-300 sm:text-base"
+                  ? "mt-3 text-lg text-accent-300 sm:text-base [.theme-dark_&]:text-secondary-100"
                   : ""
               }`}
             >
@@ -63,7 +63,7 @@ export default function Experience({ description, items }) {
         <div className="space-y-3 2xl:space-y-10">
           <div
             ref={body}
-            className="max-w-md translate-y-10 text-body-1 opacity-0  xl:max-w-2xl"
+            className="max-w-md translate-y-10 text-body-1 opacity-0 transition-colors duration-300 xl:max-w-2xl [.theme-dark_&]:text-secondary-200"
           >
             {Array.isArray(description) ? (
               description.map((line, i) => {

@@ -12,7 +12,7 @@ export default function Works({ forwardedRef }) {
     <section
       ref={forwardedRef}
       id="works"
-      className="nav-change my-24 md:my-32 overflow-hidden"
+      className="nav-change my-24 overflow-hidden md:my-32"
     >
       <Heading title="Projects" />
       <div className="mt-10 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">

@@ -1,24 +1,41 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import Lenis from "@studio-freight/lenis";
 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+const navLinks = [
+  { href: "#about", label: "about" },
+  { href: "#education", label: "education" },
+  { href: "#experience", label: "experiences" },
+  { href: "#works", label: "projects" },
+  { href: "#skills", label: "skills" },
+];
+
 export default function NavBar({ sectionRefs }) {
   const navBar = useRef(null);
   const logo = useRef(null);
   const cta = useRef(null);
+  const menu = useRef(null);
+  const lenisRef = useRef(null);
   const tl = gsap.timeline();
+  const [menuOpen, setMenuOpen] = useState(false);
   gsap.registerPlugin(ScrollTrigger);
 
   useEffect(() => {
     const lenis = new Lenis();
+    lenisRef.current = lenis;
     function raf(time) {
       lenis.raf(time);
       requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
-  });
+    const rafId = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
 
   // Smooth-scroll for nav links without changing the page's normal scroll behavior.
   useEffect(() => {
@@ -30,8 +47,16 @@ export default function NavBar({ sectionRefs }) {
       const el = document.getElementById(id) || document.querySelector(target);
       if (!el) return;
       e.preventDefault();
-      // Use native smooth scroll to the element. This doesn't change global scroll behavior.
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Prefer Lenis for a smooth, slower easing to the target section.
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(el, {
+          offset: -90,
+          duration: 2,
+          easing: (t) => 1 - Math.pow(1 - t, 3),
+        });
+      } else {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     // collect anchor elements inside this navbar
@@ -55,33 +80,34 @@ export default function NavBar({ sectionRefs }) {
   });
 
   useEffect(() => {
-    // sectionRefs is an array of DOM nodes (Role, WorkExperience, Works, ...)
-    // If you want different start/end triggers for a specific section (e.g. 'works'),
-    // detect it here and override the defaults.
-    sectionRefs.forEach((section) => {
-      if (!section) return; // skip empty slots
+    // Only the Projects ("works") section inverts the page to the dark theme,
+    // for a single clean transition that flips right as it reaches the nav.
+    const section = sectionRefs.find((s) => s && s.id === "works");
+    if (!section) return;
 
-      const isWorks =
-        section.id === "works" || section.classList?.contains("nav-change");
-
-      const startValue = isWorks ? "top 300px" : "top 0px"; // <-- change these to tune when 'works' triggers
-      const endValue = isWorks ? "bottom 200px" : "bottom 0px"; // <-- change these to tune when it ends
-
-      ScrollTrigger.create({
-        trigger: section,
-        start: startValue,
-        end: endValue,
-        // markers: true,
-        animation: gsap
-          .timeline()
-          .to(navBar.current, { color: "#DDDDD5" })
-          .to(cta.current, { backgroundColor: "#D1D1C7", color: "#0E0E0C" }, 0)
-          .to(".bg-secondary-100", { backgroundColor: "#0E0E0C" }, 0),
-
-        toggleActions: "restart reverse restart reverse",
-      });
+    const trigger = ScrollTrigger.create({
+      trigger: section,
+      start: "top 35%", // flip on early, as the section rises into view
+      end: "bottom 40%", // flip off early, before it fully leaves
+      // markers: true,
+      animation: gsap
+        .timeline({ defaults: { duration: 0.8, ease: "power2.out" } })
+        .to(navBar.current, { color: "#DDDDD5", backgroundColor: "#0E0E0C" })
+        .to(cta.current, { backgroundColor: "#D1D1C7", color: "#0E0E0C" }, 0)
+        .to(menu.current, { backgroundColor: "rgba(14, 14, 12, 0.85)" }, 0)
+        .to(".bg-secondary-100", { backgroundColor: "#0E0E0C" }, 0),
+      toggleActions: "restart reverse restart reverse",
+      onToggle: (self) =>
+        document.documentElement.classList.toggle("theme-dark", self.isActive),
     });
-  });
+
+    ScrollTrigger.refresh();
+
+    return () => {
+      trigger.kill();
+      document.documentElement.classList.remove("theme-dark");
+    };
+  }, [sectionRefs]);
 
   return (
     <header
@@ -89,25 +115,31 @@ export default function NavBar({ sectionRefs }) {
       className="fixed top-0 z-50 flex w-full -translate-y-full items-center justify-between bg-secondary-100 px-5 py-5"
     >
       <div className="flex items-center space-x-3">
-        <div className="flex items-center space-x-3 text-body-4 text-secondary-700">
+        <div className="flex items-start space-x-3 text-body-4 text-secondary-700">
           <span
-            className="blink-slow inline-block h-3 w-3 rounded-full border border-white bg-lime-400"
+            className="blink-slow mt-1 inline-block h-3 w-3 shrink-0 rounded-full border border-white bg-lime-400"
             aria-hidden="true"
           ></span>
           <div className="leading-tight">
-            <div className="font-bold">Masters Student @ ASU</div>
-            <div className="text-sm font-light italic text-secondary-500 xs:hidden">
-              Data Science
+            <div className="font-bold">
+              <span className="lg:hidden">MS @ ASU</span>
+              <span className="hidden lg:inline">Masters Student @ ASU</span>
             </div>
-            <div className="hidden text-sm font-light italic  text-secondary-500 xs:inline-block">
+            <div className="text-sm font-light italic leading-tight text-secondary-500 lg:hidden">
+              Data Science,
+              <br />
+              Analytics,
+              <br />& Engineering
+            </div>
+            <div className="hidden whitespace-nowrap text-sm font-light italic text-secondary-500 lg:inline-block">
               Data Science, Analytics, & Engineering
             </div>
           </div>
         </div>
       </div>
 
-      {/* centered logo (hidden on small screens) */}
-      <div className="absolute left-1/2 z-50 hidden -translate-x-1/2 transform lg:block">
+      {/* centered logo */}
+      <div className="absolute left-1/2 z-50 -translate-x-1/2 transform">
         <a href="#hero" aria-label="Logo" className="hover-grow inline-block">
           <svg
             ref={logo}
@@ -133,30 +165,87 @@ export default function NavBar({ sectionRefs }) {
           </svg>
         </a>
       </div>
-      <nav className=" space-x-7 font-grotesk text-body-3 sm:block">
-        <a href="#about" className="group relative hidden md:inline-block">
-          <span>about</span>
-          <span className="absolute bottom-0 left-0 h-[0.125em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
-        </a>
-        <a href="#experience" className="group relative hidden md:inline-block">
-          <span>experiences</span>
-          <span className="absolute bottom-0 left-0 h-[0.125em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
-        </a>
-        <a href="#works" className="group relative hidden md:inline-block">
-          <span>projects</span>
-          <span className="absolute bottom-0 left-0 h-[0.125em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
-        </a>
-        <a
-          ref={cta}
-          className="button group relative hover:bg-transparent"
-          href="#contact"
+      <nav className="z-50 font-grotesk text-body-3">
+        {/* Full nav row: shown once the links fit without overlapping the logo */}
+        <div className="hidden items-center space-x-4 text-sm lg:flex xl:space-x-7 xl:text-base">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} className="group relative">
+              <span>{link.label}</span>
+              <span className="absolute bottom-0 left-0 h-[0.125em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
+            </a>
+          ))}
+          <a
+            ref={cta}
+            className="button group relative hidden hover:bg-transparent xl:block"
+            href="#contact"
+          >
+            <span className="relative w-fit">
+              <span className="absolute bottom-2 h-[0.15em] w-0 bg-secondary-700 opacity-90 duration-300 ease-out group-hover:w-full"></span>
+              <span>Let&apos;s Connect.</span>
+            </span>
+          </a>
+        </div>
+
+        {/* Hamburger: shown until the full nav fits */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          className="relative flex h-6 w-8 flex-col items-center justify-center gap-1.5 lg:hidden"
         >
-          <span className="relative w-fit">
-            <span className="absolute bottom-2 h-[0.15em] w-0 bg-secondary-700 opacity-90 duration-300 ease-out group-hover:w-full"></span>
-            <span className="text-xs md:text-base">Let&apos;s Connect.</span>
-          </span>
-        </a>
+          <span
+            className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+              menuOpen ? "translate-y-2 rotate-45" : ""
+            }`}
+          ></span>
+          <span
+            className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+              menuOpen ? "opacity-0" : ""
+            }`}
+          ></span>
+          <span
+            className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+              menuOpen ? "-translate-y-2 -rotate-45" : ""
+            }`}
+          ></span>
+        </button>
       </nav>
+
+      {/* Drop-down menu (mobile / medium widths) */}
+      <div
+        ref={menu}
+        id="mobile-menu"
+        className={`absolute left-0 top-full w-full overflow-hidden bg-secondary-100/80 shadow-lg backdrop-blur-sm transition-[max-height,opacity] duration-300 ease-in-out lg:hidden ${
+          menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="flex flex-col items-end space-y-4 px-5 pb-6 pt-2 text-right font-grotesk text-body-3">
+          {[...navLinks, { href: "#contact", label: "contact" }].map(
+            (link, index, arr) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                style={{
+                  transitionDelay: `${
+                    (menuOpen ? index : arr.length - 1 - index) * 70
+                  }ms`,
+                }}
+                className={`group relative w-fit transform transition-all duration-300 ease-out ${
+                  menuOpen
+                    ? "translate-y-0 opacity-100"
+                    : "-translate-y-4 opacity-0"
+                }`}
+              >
+                <span>{link.label}</span>
+                <span className="absolute bottom-0 left-0 h-[0.125em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
+              </a>
+            ),
+          )}
+        </div>
+      </div>
     </header>
   );
 }
