@@ -139,7 +139,6 @@ export default function NavBar({ sectionRefs }) {
         </div>
       </div>
 
-      {/* centered logo */}
       <div className="absolute left-1/2 z-50 -translate-x-1/2 transform">
         <a href="#hero" aria-label="Logo" className="hover-grow inline-block">
           <svg

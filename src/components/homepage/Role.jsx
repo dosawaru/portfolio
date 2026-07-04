@@ -35,8 +35,6 @@ export default function Role({ forwardedRef }) {
           pin: true,
           pinSpacing: true,
           scrub: true,
-          // Pinned triggers must refresh before triggers below them so their
-          // injected pin-space is accounted for in the others' positions.
           refreshPriority: 1,
         },
       },
