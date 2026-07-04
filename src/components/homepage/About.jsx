@@ -52,7 +52,7 @@ export default function About() {
           <div className="w-full space-y-4 2xl:space-y-10">
             <h3
               ref={heading}
-              className="translate-y-10 text-heading-3 font-semibold leading-tight opacity-0"
+              className="translate-y-10 text-heading-3 font-semibold leading-tight text-secondary-700 opacity-0"
             >
               A brief intro, who am I?
             </h3>

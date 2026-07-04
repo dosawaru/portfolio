@@ -11,6 +11,8 @@ export default function Hero() {
   const introRef = useRef(null);
   const artRef = useRef(null);
   const scrollRef = useRef(null);
+  const starRef = useRef(null);
+  const isStarSpinningRef = useRef(false);
 
   const TRACKING_ID = "G-GT7960BTZ5";
   ReactGA.initialize(TRACKING_ID);
@@ -46,6 +48,25 @@ export default function Hero() {
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== "undefined" ? window.innerWidth : 0,
   );
+
+  const handleTerminalMouseEnter = () => {
+    if (isStarSpinningRef.current || !starRef.current) return;
+
+    isStarSpinningRef.current = true;
+    gsap.fromTo(
+      starRef.current,
+      { rotation: 0 },
+      {
+        rotation: 360,
+        duration: 1.5,
+        ease: "power2.inOut",
+        onComplete: () => {
+          gsap.set(starRef.current, { rotation: 0 });
+          isStarSpinningRef.current = false;
+        },
+      },
+    );
+  };
 
   useEffect(() => {
     const handleResize = () => {
@@ -118,11 +139,11 @@ export default function Hero() {
           <h1
             ref={nameRef}
             aria-label="Daniel Osawaru"
-            className="w-full whitespace-normal text-center font-extrabold uppercase leading-tight tracking-tight"
+            className="w-full whitespace-nowrap text-center font-extrabold uppercase leading-tight tracking-tight"
             style={{
               color: "#000",
               zIndex: 100,
-              fontSize: "clamp(40px,7vw,88px)",
+              fontSize: "clamp(26px, 6.5vw, 88px)",
               perspective: "800px",
             }}
           >
@@ -166,6 +187,7 @@ export default function Hero() {
           <div className="z-30 flex w-full items-center justify-center md:w-1/3">
             <div
               className="mt-2 rounded-xl p-5"
+              onMouseEnter={handleTerminalMouseEnter}
               style={{
                 width: "clamp(200px, 35vw, 350px)",
                 height: windowWidth > 730 ? "250px" : "280px",
@@ -224,7 +246,13 @@ export default function Hero() {
                     marginLeft: "auto",
                   }}
                 >
-                  <img src={star} alt="star icon" className="h-6 w-6" />
+                  <img
+                    ref={starRef}
+                    src={star}
+                    alt="star icon"
+                    className="h-6 w-6"
+                    style={{ transformOrigin: "center center" }}
+                  />
                 </span>
               </div>
 
