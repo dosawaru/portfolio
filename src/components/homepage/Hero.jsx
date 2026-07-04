@@ -44,10 +44,16 @@ export default function Hero() {
   const terminalText = "#00ff00";
   const windowControlColor = "#bbbbbb";
 
-  // Used to swap the terminal height on smaller screens
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== "undefined" ? window.innerWidth : 0,
+  // Used to swap layout/spacing on smaller screens
+  const [viewport, setViewport] = useState(() =>
+    typeof window !== "undefined"
+      ? { width: window.innerWidth, height: window.innerHeight }
+      : { width: 0, height: 0 },
   );
+  const isCompactHeight = viewport.height > 0 && viewport.height < 750;
+
+  const terminalHeight =
+    viewport.width > 730 ? 250 : isCompactHeight ? 210 : 280;
 
   const handleTerminalMouseEnter = () => {
     if (isStarSpinningRef.current || !starRef.current) return;
@@ -70,7 +76,10 @@ export default function Hero() {
 
   useEffect(() => {
     const handleResize = () => {
-      setWindowWidth(window.innerWidth);
+      setViewport({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
     };
 
     window.addEventListener("resize", handleResize);
@@ -78,12 +87,13 @@ export default function Hero() {
     // Drop each letter of the name in with a staggered blur/scale effect
     if (nameRef.current) {
       const chars = nameRef.current.querySelectorAll(".hero-char");
+      const isCompact = window.innerHeight < 750;
       gsap.fromTo(
         chars,
         {
-          yPercent: -320,
+          yPercent: isCompact ? 0 : -120,
           opacity: 0,
-          scaleY: 2.6,
+          scaleY: isCompact ? 1.15 : 2.6,
           filter: "blur(6px)",
         },
         {
@@ -127,15 +137,15 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full select-none items-center justify-center"
+      className="relative flex min-h-screen w-full select-none items-start justify-center overflow-visible md:items-center"
       style={{ scrollMarginTop: 96 }}
     >
       <div
-        className="z-10 flex min-h-[80vh] w-full max-w-[1200px] flex-col items-center justify-center px-6 pt-20 md:pt-24"
+        className="z-10 flex w-full max-w-[1200px] flex-col items-center justify-start px-6 pb-8 pt-36 md:min-h-[80vh] md:justify-center md:pb-0 md:pt-24"
         style={{ scrollMarginTop: 96 }}
       >
         {/* Name headline, split into spans so each letter can animate on its own */}
-        <div className="mb-6 w-full">
+        <div className="mb-3 w-full md:mb-6">
           <h1
             ref={nameRef}
             aria-label="Daniel Osawaru"
@@ -161,7 +171,7 @@ export default function Hero() {
         </div>
 
         {/* Quote + terminal + quote: three columns on desktop, stacked on mobile */}
-        <div className="flex w-full flex-col items-center justify-center gap-6 md:flex-row md:items-start md:justify-center md:gap-8">
+        <div className="flex w-full flex-col items-center justify-start gap-4 md:flex-row md:items-start md:justify-center md:gap-8">
           {/* Left column (desktop only): quote and resume button */}
           <div className="w-full md:w-1/3 md:pl-4">
             <div className="hidden md:block">
@@ -190,7 +200,7 @@ export default function Hero() {
               onMouseEnter={handleTerminalMouseEnter}
               style={{
                 width: "clamp(200px, 35vw, 350px)",
-                height: windowWidth > 730 ? "250px" : "280px",
+                height: `${terminalHeight}px`,
                 backgroundColor: terminalBackground,
                 boxShadow: "0 15px 50px rgba(0,0,0,0.6)",
                 zIndex: 20,
@@ -292,7 +302,7 @@ export default function Hero() {
 
           {/* Right column: shows the quote + resume button on mobile only */}
           <div className="w-full md:flex md:w-1/3 md:flex-col md:items-start md:pl-2 ">
-            <div className="p-bottom-1 mt-6 w-full px-6 pb-8 text-center md:hidden">
+            <div className="p-bottom-1 mt-4 w-full px-6 pb-6 text-center md:hidden">
               <blockquote className="mx-auto max-w-md italic text-secondary-700">
                 “Life is too short to get bogged down and be discouraged. You
                 have to keep moving. You have to keep going. Put one foot in
