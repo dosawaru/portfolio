@@ -86,15 +86,10 @@
     clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 100%);
   }
 
-  /* Keep section titles below the fixed nav when jumping via anchor links */
-  section[id] {
-    scroll-margin-top: 8.75rem;
-  }
-
-  @media (min-width: 1024px) {
-    section[id] {
-      scroll-margin-top: 6rem;
-    }
+  /* Anchor scroll offset is handled in scroll.js (nav height + gap) */
+  section[id],
+  .section-heading {
+    scroll-margin-top: 0;
   }
 
   .skip-link {

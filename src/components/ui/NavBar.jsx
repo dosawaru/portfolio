@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { gsap } from "gsap";
 import Lenis from "lenis";
 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion } from "../../utils/motion.js";
-import { scrollToElement, setLenis } from "../../utils/scroll.js";
+import { scrollToElement, setLenis, getScrollTarget } from "../../utils/scroll.js";
 
 // Anchor links shown in the nav; each points to a section id on the page
 const navLinks = [
@@ -69,26 +69,39 @@ export default function NavBar({ sectionRefs }) {
   }, [menuOpen]);
 
   // Intercept anchor clicks so Lenis handles the scroll (with an offset for the fixed nav)
-  useEffect(() => {
-    function onNavClick(e) {
-      const target = e.currentTarget.getAttribute("href");
-      if (!target || !target.startsWith("#")) return;
-      const id = target.slice(1);
-      const el = document.getElementById(id) || document.querySelector(target);
-      if (!el) return;
-      e.preventDefault();
-      scrollToElement(el);
-    }
+  const handleNavClick = useCallback((e) => {
+    const target = e.currentTarget.getAttribute("href");
+    if (!target || !target.startsWith("#")) return;
+    const id = target.slice(1);
+    const section =
+      document.getElementById(id) || document.querySelector(target);
+    if (!section) return;
+    e.preventDefault();
 
+    setMenuOpen(false);
+    document.body.style.overflow = "";
+    lenisRef.current?.start();
+
+    const scrollTarget = getScrollTarget(section);
+
+    // Wait for the mobile menu to collapse so nav height is measured correctly
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        scrollToElement(scrollTarget, { force: true });
+      });
+    });
+  }, []);
+
+  useEffect(() => {
     const navEl = navBar.current;
     if (!navEl) return;
     const anchors = navEl.querySelectorAll('a[href^="#"]');
-    anchors.forEach((a) => a.addEventListener("click", onNavClick));
+    anchors.forEach((a) => a.addEventListener("click", handleNavClick));
 
     return () => {
-      anchors.forEach((a) => a.removeEventListener("click", onNavClick));
+      anchors.forEach((a) => a.removeEventListener("click", handleNavClick));
     };
-  }, []);
+  }, [handleNavClick]);
 
   // Slide the nav bar down from off-screen on load
   useEffect(() => {
@@ -143,7 +156,7 @@ export default function NavBar({ sectionRefs }) {
       ref={navBar}
       className="fixed top-0 z-50 flex w-full -translate-y-full items-center justify-between bg-secondary-100 px-5 py-5"
     >
-      <div className="flex items-center space-x-3">
+      <div className="min-w-0 max-w-[52%] shrink sm:max-w-none">
         <div className="flex items-start space-x-3 text-body-4 text-secondary-700">
           <span
             className="blink-slow mt-1 inline-block h-3 w-3 shrink-0 rounded-full border border-white bg-lime-400"
@@ -193,7 +206,7 @@ export default function NavBar({ sectionRefs }) {
           </svg>
         </a>
       </div>
-      <nav className="z-50 font-grotesk text-body-3">
+      <nav className="relative z-[60] shrink-0 font-grotesk text-body-3">
         <div className="hidden items-center space-x-4 text-sm lg:flex xl:space-x-7 xl:text-base">
           {navLinks.map((link) => (
             <a key={link.href} href={link.href} className="group relative">
@@ -220,7 +233,7 @@ export default function NavBar({ sectionRefs }) {
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="relative flex h-6 w-8 flex-col items-center justify-center gap-1.5 lg:hidden"
+          className="relative flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
         >
           <span
             className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
@@ -244,7 +257,9 @@ export default function NavBar({ sectionRefs }) {
         ref={menu}
         id="mobile-menu"
         className={`absolute left-0 top-full w-full overflow-hidden bg-secondary-100/80 shadow-lg backdrop-blur-sm transition-[max-height,opacity] duration-300 ease-in-out lg:hidden ${
-          menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          menuOpen
+            ? "max-h-96 opacity-100"
+            : "pointer-events-none max-h-0 opacity-0"
         }`}
       >
         <div className="flex flex-col items-end space-y-4 px-5 pb-6 pt-2 text-right font-grotesk text-body-3">
@@ -254,7 +269,6 @@ export default function NavBar({ sectionRefs }) {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMenuOpen(false)}
                 style={{
                   transitionDelay: `${
                     (menuOpen ? index : arr.length - 1 - index) * 70
