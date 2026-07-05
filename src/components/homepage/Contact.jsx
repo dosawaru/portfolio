@@ -3,17 +3,19 @@ import { useEffect, useState, useRef } from "react";
 import { ScrollTrigger } from "gsap/all";
 import { gsap } from "gsap";
 import Heading from "../ui/Heading";
-import ReactGA from "react-ga4";
-
-const TRACKING_ID = "G-GT7960BTZ5";
-try {
-  ReactGA.initialize(TRACKING_ID);
-} catch (e) {
-  console.warn("GA event failed", e);
-}
+import { trackEvent } from "../../utils/analytics.js";
+import { prefersReducedMotion } from "../../utils/motion.js";
 
 export default function Contact() {
-  const [time, setTime] = useState(new Date().toLocaleTimeString());
+  const [time, setTime] = useState(
+    () =>
+      new Date().toLocaleTimeString("en-US", {
+        timeZone: "America/Phoenix",
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+      }),
+  );
   // Tracks which email was just copied so we can show the "Copied" tooltip
   const [copiedEmail, setCopiedEmail] = useState(null);
 
@@ -27,6 +29,11 @@ export default function Contact() {
 
   // Fade the heading and body in when the section scrolls into view
   useEffect(() => {
+    if (prefersReducedMotion()) {
+      gsap.set([heading.current, body.current], { opacity: 1, y: 0 });
+      return;
+    }
+
     ScrollTrigger.create({
       trigger: contactSection.current,
       start: "180px bottom",
@@ -49,10 +56,17 @@ export default function Contact() {
     ScrollTrigger.refresh();
   }, [contactSection]);
 
-  // Keep the local clock in the contact card ticking every second
+  // Keep the Arizona clock in the contact card ticking every second
   useEffect(() => {
     const id = setInterval(() => {
-      setTime(new Date().toLocaleTimeString());
+      setTime(
+        new Date().toLocaleTimeString("en-US", {
+          timeZone: "America/Phoenix",
+          hour: "numeric",
+          minute: "2-digit",
+          second: "2-digit",
+        }),
+      );
     }, 1000);
     return () => clearInterval(id);
   }, []);
@@ -130,13 +144,13 @@ export default function Contact() {
         <div className="col-span-4">
           <h3
             ref={heading}
-            className="max-w-lg translate-y-10 text-heading-3 font-semibold leading-tight opacity-0 2xl:max-w-3xl"
+            className="reveal-hidden max-w-lg translate-y-10 text-heading-3 font-semibold leading-tight opacity-0 2xl:max-w-3xl"
           >
             Get in touch
           </h3>
           <p
             ref={body}
-            className="mt-4 max-w-md translate-y-10 text-body-2 text-accent-100 opacity-0 2xl:max-w-2xl"
+            className="reveal-hidden mt-4 max-w-md translate-y-10 text-body-2 text-accent-100 opacity-0 2xl:max-w-2xl"
           >
             I’m always open to feedback, collaboration, or simply
             exchanging stories and ideas. Reach out anytime!
@@ -164,7 +178,7 @@ export default function Contact() {
                   type="text"
                   id="name"
                   name="name"
-                  className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-0"
+                  className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-2 focus:ring-accent-300/60"
                   placeholder=" "
                 />
                 <label
@@ -177,10 +191,10 @@ export default function Contact() {
               <div className="relative z-0">
                 <input
                   required
-                  type="text"
+                  type="email"
                   name="email"
                   id="email"
-                  className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-0"
+                  className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-2 focus:ring-accent-300/60"
                   placeholder=" "
                 />
                 <label
@@ -196,7 +210,7 @@ export default function Contact() {
                   id="message"
                   name="message"
                   rows="5"
-                  className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-0"
+                  className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-2 focus:ring-accent-300/60"
                   placeholder=" "
                 ></textarea>
                 <label
@@ -246,7 +260,7 @@ export default function Contact() {
                     type="button"
                     onClick={() => handleCopyEmail(address)}
                     className="group relative w-fit cursor-none"
-                    aria-label="Copy email to clipboard"
+                    aria-label={`Copy ${address} to clipboard`}
                   >
                     <span>{address}</span>
                     <span className="absolute bottom-0 left-0 h-[0.12em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
@@ -299,15 +313,11 @@ export default function Contact() {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => {
-                  try {
-                    ReactGA.event({
-                      category: "Resume",
-                      action: "download_click",
-                      label: "Contact Resume",
-                    });
-                  } catch (e) {
-                    console.warn("GA event failed", e);
-                  }
+                  trackEvent({
+                    category: "Resume",
+                    action: "download_click",
+                    label: "Contact Resume",
+                  });
                 }}
               >
                 <Icon icon="mdi:file-document-outline" color="#666" />
@@ -322,7 +332,8 @@ export default function Contact() {
             <h4 className="text-body-1 font-semibold">Location</h4>
             <div className="space-y-2 text-body-2">
               <p>
-                Tempe, Arizona <br></br>
+                Tempe, Arizona (MST)
+                <br />
                 {time}
               </p>
             </div>

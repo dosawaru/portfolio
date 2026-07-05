@@ -3,7 +3,8 @@ import { useRef, useEffect, useState } from "react";
 import EmailButton from "../ui/EmailButton";
 import { ReactTyped } from "react-typed";
 import star from "/src/assets/images/star.png";
-import ReactGA from "react-ga4";
+import { trackEvent } from "../../utils/analytics.js";
+import { prefersReducedMotion } from "../../utils/motion.js";
 
 export default function Hero() {
   // Refs for the elements we animate with GSAP on mount
@@ -14,20 +15,12 @@ export default function Hero() {
   const starRef = useRef(null);
   const isStarSpinningRef = useRef(false);
 
-  const TRACKING_ID = "G-GT7960BTZ5";
-  ReactGA.initialize(TRACKING_ID);
-
-  // Log resume downloads to Google Analytics so we know which button gets used
   const handleResumeClick = (label = "Hero Resume") => {
-    try {
-      ReactGA.event({
-        category: "Resume",
-        action: "download_click",
-        label,
-      });
-    } catch (e) {
-      console.warn("GA event failed", e);
-    }
+    trackEvent({
+      category: "Resume",
+      action: "download_click",
+      label,
+    });
   };
 
   // Titles that cycle through the typing animation in the terminal
@@ -84,49 +77,67 @@ export default function Hero() {
 
     window.addEventListener("resize", handleResize);
 
+    const reducedMotion = prefersReducedMotion();
+
     // Drop each letter of the name in with a staggered blur/scale effect
     if (nameRef.current) {
       const chars = nameRef.current.querySelectorAll(".hero-char");
-      const isCompact = window.innerHeight < 750;
-      gsap.fromTo(
-        chars,
-        {
-          yPercent: isCompact ? 0 : -120,
-          opacity: 0,
-          scaleY: isCompact ? 1.15 : 2.6,
-          filter: "blur(6px)",
-        },
-        {
-          yPercent: 0,
-          opacity: 1,
-          scaleY: 1,
-          filter: "blur(0px)",
-          duration: 1.1,
-          ease: "power3.out",
-          stagger: 0.07,
-        },
-      );
+      if (reducedMotion) {
+        gsap.set(chars, { opacity: 1, yPercent: 0, scaleY: 1, filter: "blur(0px)" });
+      } else {
+        const isCompact = window.innerHeight < 750;
+        gsap.fromTo(
+          chars,
+          {
+            yPercent: isCompact ? 0 : -120,
+            opacity: 0,
+            scaleY: isCompact ? 1.15 : 2.6,
+            filter: "blur(6px)",
+          },
+          {
+            yPercent: 0,
+            opacity: 1,
+            scaleY: 1,
+            filter: "blur(0px)",
+            duration: 1.1,
+            ease: "power3.out",
+            stagger: 0.07,
+          },
+        );
+      }
     }
     if (introRef.current) {
-      gsap.fromTo(
-        introRef.current,
-        { x: -30, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1.2, ease: "power4.out", delay: 0.6 },
-      );
+      if (reducedMotion) {
+        gsap.set(introRef.current, { x: 0, opacity: 1 });
+      } else {
+        gsap.fromTo(
+          introRef.current,
+          { x: -30, opacity: 0 },
+          { x: 0, opacity: 1, duration: 1.2, ease: "power4.out", delay: 0.6 },
+        );
+      }
     }
     if (artRef.current) {
-      gsap.fromTo(
-        artRef.current,
-        { scale: 0.96, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1.6, ease: "power4.out", delay: 0.9 },
-      );
+      if (reducedMotion) {
+        gsap.set(artRef.current, { scale: 1, opacity: 1 });
+      } else {
+        gsap.fromTo(
+          artRef.current,
+          { scale: 0.96, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 1.6, ease: "power4.out", delay: 0.9 },
+        );
+      }
     }
     if (scrollRef.current) {
-      gsap.fromTo(
-        scrollRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 1, ease: "power4.out", delay: 1.2 },
-      );
+      if (reducedMotion) {
+        gsap.set(scrollRef.current, { opacity: 1, y: 0 });
+      } else {
+        gsap.fromTo(
+          scrollRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 1, ease: "power4.out", delay: 1.2 },
+        );
+      }
     }
 
     return () => {

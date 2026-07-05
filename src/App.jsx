@@ -12,13 +12,7 @@ import Works from "./components/homepage/Works";
 import WorkExperience from "./components/homepage/WorkExperience";
 import Contact from "./components/homepage/Contact";
 import Footer from "./components/ui/Footer";
-
-import ReactGA from "react-ga4";
-
-const MEASUREMENT_ID = "G-GT7960BTZ5";
-ReactGA.initialize(MEASUREMENT_ID);
-
-ReactGA.initialize(MEASUREMENT_ID, { gtagOptions: { debug_mode: true } });
+import { prefersReducedMotion } from "./utils/motion.js";
 
 const App = () => {
   gsap.registerPlugin(ScrollTrigger);
@@ -29,6 +23,16 @@ const App = () => {
   // Fade each section heading up into place as it scrolls into view
   useEffect(() => {
     const sectionHeadings = document.querySelectorAll(".section-heading");
+
+    if (prefersReducedMotion()) {
+      sectionHeadings.forEach((heading) => {
+        heading.querySelectorAll(".heading").forEach((individualHeading) => {
+          gsap.set(individualHeading, { opacity: 1, y: 0 });
+        });
+      });
+      return;
+    }
+
     sectionHeadings.forEach((heading) => {
       const headings = heading.querySelectorAll(".heading");
 
@@ -45,16 +49,25 @@ const App = () => {
           }),
           toggleActions: "play none none none",
         });
-        ScrollTrigger.refresh();
       });
     });
+
+    ScrollTrigger.refresh();
   }, []);
 
   return (
     <div className="bg-secondary-100">
-      <NavBar sectionRefs={sectionRefs.current} /> <Hero />
-      <main className="px-5 md:px-10 xl:px-20 2xl:px-28">
-        <Role forwardedRef={(el) => (sectionRefs.current[0] = el)} /> <About />
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <NavBar sectionRefs={sectionRefs.current} />
+      <Hero />
+      <main
+        id="main-content"
+        className="px-5 md:px-10 xl:px-20 2xl:px-28"
+      >
+        <Role forwardedRef={(el) => (sectionRefs.current[0] = el)} />
+        <About />
         <Education />
         <WorkExperience forwardedRef={(el) => (sectionRefs.current[1] = el)} />
         <Works forwardedRef={(el) => (sectionRefs.current[2] = el)} />
