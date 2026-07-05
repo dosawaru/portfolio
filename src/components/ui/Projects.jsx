@@ -19,7 +19,7 @@ export default function Projects({
         className="img group inline-block overflow-hidden duration-200 ease-linear hover:rounded-3xl"
       >
         <img
-          className={`w-screen duration-700 ease-in-out group-hover:scale-105 ${imgClass}`}
+          className={`w-full duration-700 ease-in-out group-hover:scale-105 ${imgClass}`}
           src={img}
           alt={alt}
           width="800"

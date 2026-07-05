@@ -46,7 +46,7 @@ export default function EmailButton() {
     <button
       onClick={handleCopy}
       className="hover-grow relative flex h-11 w-11 cursor-none items-center justify-center rounded bg-transparent text-secondary-600"
-      aria-label="Copy email address"
+      aria-label={`Copy ${email} to clipboard`}
       title="Copy email"
     >
       <svg
