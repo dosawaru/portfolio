@@ -47,6 +47,13 @@
     <meta name="twitter:image" content="https://danielosawaru.com/profile.jpg" />
   </head>
   <body>
+    <script>
+      history.scrollRestoration = "manual";
+      if (location.hash) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      window.scrollTo(0, 0);
+    </script>
     <form name="contact" netlify netlify-honeypot="bot-field" hidden>
       <input type="text" name="name" />
       <input type="email" name="email" />
