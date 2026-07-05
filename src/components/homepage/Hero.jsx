@@ -1,5 +1,5 @@
 import { gsap } from "gsap";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
 import EmailButton from "../ui/EmailButton";
 import { ReactTyped } from "react-typed";
 import star from "/src/assets/images/star.png";
@@ -37,17 +37,6 @@ export default function Hero() {
   const terminalText = "#00ff00";
   const windowControlColor = "#bbbbbb";
 
-  // Used to swap layout/spacing on smaller screens
-  const [viewport, setViewport] = useState(() =>
-    typeof window !== "undefined"
-      ? { width: window.innerWidth, height: window.innerHeight }
-      : { width: 0, height: 0 },
-  );
-  const isCompactHeight = viewport.height > 0 && viewport.height < 750;
-
-  const terminalHeight =
-    viewport.width > 730 ? 250 : isCompactHeight ? 210 : 280;
-
   const handleTerminalMouseEnter = () => {
     if (isStarSpinningRef.current || !starRef.current) return;
 
@@ -68,15 +57,6 @@ export default function Hero() {
   };
 
   useEffect(() => {
-    const handleResize = () => {
-      setViewport({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-    };
-
-    window.addEventListener("resize", handleResize);
-
     const reducedMotion = prefersReducedMotion();
 
     // Drop each letter of the name in with a staggered blur/scale effect
@@ -140,9 +120,6 @@ export default function Hero() {
       }
     }
 
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
   }, []);
 
   return (
@@ -207,11 +184,9 @@ export default function Hero() {
           {/* Center column: fake terminal window */}
           <div className="z-30 flex w-full items-center justify-center md:w-1/3">
             <div
-              className="mt-2 rounded-xl p-5"
+              className="mt-2 h-[280px] w-[clamp(200px,42vw,300px)] rounded-xl p-5 md:h-[250px] md:w-[350px]"
               onMouseEnter={handleTerminalMouseEnter}
               style={{
-                width: "clamp(200px, 35vw, 350px)",
-                height: `${terminalHeight}px`,
                 backgroundColor: terminalBackground,
                 boxShadow: "0 15px 50px rgba(0,0,0,0.6)",
                 zIndex: 20,
