@@ -96,6 +96,44 @@
       scroll-margin-top: 6rem;
     }
   }
+
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 9999;
+    border-radius: 9999px;
+    background-color: #0e0e0c;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #dddddd;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+    outline: 2px solid #d1d1c7;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-hidden,
+    .section-heading .heading {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .blink-slow {
+      animation: none;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 @layer utilities {

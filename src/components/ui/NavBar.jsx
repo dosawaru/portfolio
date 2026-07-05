@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import Lenis from "@studio-freight/lenis";
+import Lenis from "lenis";
 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "../../utils/motion.js";
+import { scrollToElement, setLenis } from "../../utils/scroll.js";
 
 // Anchor links shown in the nav; each points to a section id on the page
 const navLinks = [
@@ -19,14 +21,16 @@ export default function NavBar({ sectionRefs }) {
   const cta = useRef(null);
   const menu = useRef(null);
   const lenisRef = useRef(null);
-  const tl = gsap.timeline();
   const [menuOpen, setMenuOpen] = useState(false);
   gsap.registerPlugin(ScrollTrigger);
 
   // Set up Lenis smooth scrolling and keep it in sync with GSAP's ScrollTrigger
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const lenis = new Lenis();
     lenisRef.current = lenis;
+    setLenis(lenis);
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -45,16 +49,27 @@ export default function NavBar({ sectionRefs }) {
       gsap.ticker.lagSmoothing(500, 33);
       lenis.destroy();
       lenisRef.current = null;
+      setLenis(null);
     };
   }, []);
 
+  // Prevent background scroll while the mobile menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      lenisRef.current?.stop();
+      document.body.style.overflow = "hidden";
+    } else {
+      lenisRef.current?.start();
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   // Intercept anchor clicks so Lenis handles the scroll (with an offset for the fixed nav)
   useEffect(() => {
-    const getScrollOffset = () => {
-      const navHeight = navBar.current?.getBoundingClientRect().height ?? 96;
-      return -(navHeight + 16);
-    };
-
     function onNavClick(e) {
       const target = e.currentTarget.getAttribute("href");
       if (!target || !target.startsWith("#")) return;
@@ -62,15 +77,7 @@ export default function NavBar({ sectionRefs }) {
       const el = document.getElementById(id) || document.querySelector(target);
       if (!el) return;
       e.preventDefault();
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(el, {
-          offset: getScrollOffset(),
-          duration: 2,
-          easing: (t) => 1 - Math.pow(1 - t, 3),
-        });
-      } else {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      scrollToElement(el);
     }
 
     const navEl = navBar.current;
@@ -85,13 +92,23 @@ export default function NavBar({ sectionRefs }) {
 
   // Slide the nav bar down from off-screen on load
   useEffect(() => {
-    tl.to(navBar.current, {
+    if (!navBar.current) return;
+
+    if (prefersReducedMotion()) {
+      gsap.set(navBar.current, { y: 0 });
+      return;
+    }
+
+    const timeline = gsap.timeline();
+    timeline.to(navBar.current, {
       y: 0,
       duration: 3,
       delay: 0.5,
       ease: "power4.inOut",
     });
-  });
+
+    return () => timeline.kill();
+  }, []);
 
   // Switch to the dark theme while the "works" section is on screen
   useEffect(() => {

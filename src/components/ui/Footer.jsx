@@ -1,16 +1,9 @@
+import { scrollToElement } from "../../utils/scroll.js";
+
 export default function Footer() {
-  // Smooth-scroll back to the hero, falling back to the top of the page
   function toTop() {
     const el = document.getElementById("hero");
-    if (el && el.scrollIntoView) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      if (window.scrollTo) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        window.scrollTo(0, 0);
-      }
-    }
+    scrollToElement(el);
   }
 
   return (
@@ -25,6 +18,7 @@ export default function Footer() {
         </div>
       </div>
       <button
+        type="button"
         onClick={toTop}
         className="group col-span-2 flex w-fit items-center space-x-2 2xl:text-body-1"
       >
