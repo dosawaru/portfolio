@@ -44,44 +44,75 @@ const schools = [
 export default function Education() {
   const section = useRef(null);
   const cards = useRef([]);
+  const dots = useRef([]);
+  const lines = useRef([]);
 
-  // Reveal the section heading, then stagger the cards in as the user scrolls
+  // Animate the timeline rail when the education section scrolls into view
   useEffect(() => {
-    const heading = section.current?.querySelector(".heading");
-
     if (prefersReducedMotion()) {
-      if (heading) gsap.set(heading, { opacity: 1, y: 0 });
       gsap.set(cards.current, { opacity: 1, y: 0 });
+      gsap.set(dots.current, { autoAlpha: 1 });
+      gsap.set(lines.current, { scaleY: 1 });
       return;
     }
 
-    ScrollTrigger.create({
-      trigger:
-        section.current?.querySelector(".section-heading") ?? section.current,
-      start: "top 550px",
-      animation: gsap.to(heading, {
-        opacity: 1,
-        y: 0,
-        ease: "power4.out",
-        duration: 1,
-      }),
-      toggleActions: "play none none none",
+    gsap.set(dots.current, { autoAlpha: 0 });
+    gsap.set(lines.current, { scaleY: 0, transformOrigin: "top center" });
+
+    const timelineTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section.current,
+        start: "150px bottom",
+        toggleActions: "play none none none",
+      },
     });
 
-    ScrollTrigger.create({
-      trigger: section.current,
-      start: "150px bottom",
-      animation: gsap.to(cards.current, {
+    const firstDot = dots.current[0];
+    const connectorLine = lines.current[0];
+    const secondDot = dots.current[1];
+
+    if (firstDot) {
+      timelineTl.to(firstDot, {
+        autoAlpha: 1,
+        duration: 0.45,
+        ease: "power2.out",
+      });
+    }
+
+    if (connectorLine) {
+      timelineTl.to(connectorLine, {
+        scaleY: 1,
+        duration: 0.9,
+        ease: "power2.inOut",
+      });
+    }
+
+    if (secondDot) {
+      timelineTl.to(
+        secondDot,
+        { autoAlpha: 1, duration: 0.45, ease: "power2.out" },
+        "-=0.15",
+      );
+    }
+
+    timelineTl.to(
+      cards.current,
+      {
         opacity: 1,
         y: 0,
         ease: "power4.out",
         duration: 1.1,
         stagger: 0.15,
-      }),
-      toggleActions: "play none none none",
-    });
+      },
+      "-=0.3",
+    );
 
     ScrollTrigger.refresh();
+
+    return () => {
+      timelineTl.scrollTrigger?.kill();
+      timelineTl.kill();
+    };
   }, []);
 
   return (
@@ -95,18 +126,29 @@ export default function Education() {
 
       <div className="mt-10 space-y-6 md:space-y-8">
         {schools.map((item, index) => (
-          <div
-            key={item.school}
-            ref={(el) => (cards.current[index] = el)}
-            className="reveal-hidden relative translate-y-12 pl-6 opacity-0 md:pl-12"
-          >
-            {/* Timeline rail: dot + connecting line */}
-            <span className="absolute left-0 top-3 z-10 h-3.5 w-3.5 rounded-full bg-accent-300 ring-4 ring-secondary-200 [.theme-dark_&]:bg-secondary-100" />
-            {index !== schools.length - 1 && (
-              <span className="absolute bottom-[-2rem] left-[6px] top-6 w-px bg-secondary-400" />
-            )}
+          <div key={item.school} className="relative pl-8 md:pl-14">
+            {/* Timeline rail sits outside the fading card so dots stay visible */}
+            <div
+              className="pointer-events-none absolute bottom-0 left-0 top-0 w-6 md:w-7"
+              aria-hidden="true"
+            >
+              <span
+                ref={(el) => (dots.current[index] = el)}
+                className="absolute left-1/2 top-3 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-accent-300 opacity-0 ring-4 ring-secondary-200 [.theme-dark_&]:bg-secondary-100"
+              />
+              {index !== schools.length - 1 && (
+                <span
+                  ref={(el) => (lines.current[index] = el)}
+                  className="absolute bottom-[-2rem] left-1/2 top-6 w-px -translate-x-1/2 bg-secondary-400"
+                />
+              )}
+            </div>
 
-            <article className="rounded-2xl border border-secondary-300 bg-secondary-200/40 p-6 transition-colors duration-300 hover:border-secondary-500 md:p-8 [.theme-dark_&]:border-accent-200 [.theme-dark_&]:bg-accent-400/40">
+            <div
+              ref={(el) => (cards.current[index] = el)}
+              className="reveal-hidden translate-y-12 opacity-0"
+            >
+              <article className="rounded-2xl border border-secondary-300 bg-secondary-200/40 p-6 transition-colors duration-300 hover:border-secondary-500 md:p-8 [.theme-dark_&]:border-accent-200 [.theme-dark_&]:bg-accent-400/40">
               <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0">
                   <h3 className="text-special font-semibold leading-tight text-accent-300 [.theme-dark_&]:text-secondary-100">
@@ -144,6 +186,7 @@ export default function Education() {
                 </ul>
               </div>
             </article>
+            </div>
           </div>
         ))}
       </div>
