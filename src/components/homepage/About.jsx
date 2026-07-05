@@ -3,6 +3,7 @@ import profileImg from "/src/assets/images/profile.jpg";
 import { ScrollTrigger } from "gsap/all";
 import { gsap } from "gsap";
 import Heading from "../ui/Heading";
+import { prefersReducedMotion } from "../../utils/motion.js";
 
 export default function About() {
   const profile = useRef(null);
@@ -12,6 +13,11 @@ export default function About() {
 
   // Fade the heading then the body text in as the section enters the viewport
   useEffect(() => {
+    if (prefersReducedMotion()) {
+      gsap.set([heading.current, body.current], { opacity: 1, y: 0 });
+      return;
+    }
+
     ScrollTrigger.create({
       trigger: aboutSection.current,
       start: "top 400px",
@@ -57,11 +63,11 @@ export default function About() {
           <div className="w-full space-y-4 2xl:space-y-10">
             <h3
               ref={heading}
-              className="translate-y-10 text-heading-3 font-semibold leading-tight text-secondary-700 opacity-0"
+              className="reveal-hidden translate-y-10 text-heading-3 font-semibold leading-tight text-secondary-700 opacity-0"
             >
               A brief intro, who am I?
             </h3>
-            <p ref={body} className=" translate-y-10 text-body-2 opacity-0">
+            <p ref={body} className="reveal-hidden translate-y-10 text-body-2 opacity-0">
               I am a software developer and data science master’s student based
               in Tempe, Arizona, born and raised in Toronto, Canada.
               <br></br>

@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { gsap } from "gsap";
+import { prefersReducedMotion } from "../../utils/motion.js";
 
 // Custom cursor: a small dot that grows into an arrow when hovering images
 export default function Cursor() {
@@ -8,6 +9,8 @@ export default function Cursor() {
   const svg = useRef(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const images = document.querySelectorAll(".img");
 
     // Grow the dot and reveal the arrow icon, paused until we hover an image

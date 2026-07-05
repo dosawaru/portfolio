@@ -1,6 +1,7 @@
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "../../utils/motion.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,17 +12,19 @@ export default function Role({ forwardedRef }) {
   const headingRef = useRef(null);
   const sectionRef = useRef(null);
 
-  // Keep our own ref while also passing the node up to the parent's forwardedRef
   const setSectionRef = (el) => {
     sectionRef.current = el;
     if (typeof forwardedRef === "function") forwardedRef(el);
     else if (forwardedRef) forwardedRef.current = el;
   };
-
-  // Pin the section and darken each word one by one as the user scrolls through
   useEffect(() => {
     const words = headingRef.current?.querySelectorAll(".role-word");
     if (!words || !words.length || !sectionRef.current) return;
+
+    if (prefersReducedMotion()) {
+      gsap.set(words, { color: "#0E0E0C" });
+      return;
+    }
 
     const anim = gsap.fromTo(
       words,

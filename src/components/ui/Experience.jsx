@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import { useRef, useEffect } from "react";
+import { prefersReducedMotion } from "../../utils/motion.js";
 
 export default function Experience({
   title,
@@ -17,6 +18,16 @@ export default function Experience({
 
   // Reveal the text and draw the divider line when scrolled into view
   useEffect(() => {
+    if (prefersReducedMotion()) {
+      gsap.set([body.current, job.current], { opacity: 1, y: 0 });
+      if (skills && number.current) {
+        gsap.set(number.current, { autoAlpha: 1, right: 0 });
+      } else if (line.current) {
+        gsap.set(line.current, { width: "100%" });
+      }
+      return;
+    }
+
     const tl = gsap.timeline();
 
     tl.to(
@@ -67,7 +78,7 @@ export default function Experience({
     >
       <div
         ref={job}
-        className=" translate-y-10 select-none leading-tight text-secondary-600 opacity-0"
+        className="reveal-hidden translate-y-10 select-none leading-tight text-secondary-600 opacity-0"
       >
         {items.map((item, index) => {
           return (
@@ -114,7 +125,7 @@ export default function Experience({
         >
           <div
             ref={body}
-            className="max-w-md translate-y-10 text-body-1 opacity-0 transition-colors duration-300 xl:max-w-2xl [.theme-dark_&]:text-secondary-200"
+            className="reveal-hidden max-w-md translate-y-10 text-body-1 opacity-0 transition-colors duration-300 xl:max-w-2xl [.theme-dark_&]:text-secondary-200"
           >
             {Array.isArray(description) ? (
               description.map((line, i) => {

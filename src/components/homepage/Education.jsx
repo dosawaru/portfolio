@@ -2,6 +2,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import { useRef, useEffect } from "react";
 import Heading from "../ui/Heading";
+import { prefersReducedMotion } from "../../utils/motion.js";
 
 const schools = [
   {
@@ -48,6 +49,12 @@ export default function Education() {
   useEffect(() => {
     const heading = section.current?.querySelector(".heading");
 
+    if (prefersReducedMotion()) {
+      if (heading) gsap.set(heading, { opacity: 1, y: 0 });
+      gsap.set(cards.current, { opacity: 1, y: 0 });
+      return;
+    }
+
     ScrollTrigger.create({
       trigger:
         section.current?.querySelector(".section-heading") ?? section.current,
@@ -91,7 +98,7 @@ export default function Education() {
           <div
             key={item.school}
             ref={(el) => (cards.current[index] = el)}
-            className="relative translate-y-12 pl-6 opacity-0 md:pl-12"
+            className="reveal-hidden relative translate-y-12 pl-6 opacity-0 md:pl-12"
           >
             {/* Timeline rail: dot + connecting line */}
             <span className="absolute left-0 top-3 z-10 h-3.5 w-3.5 rounded-full bg-accent-300 ring-4 ring-secondary-200 [.theme-dark_&]:bg-secondary-100" />
