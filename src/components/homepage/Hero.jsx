@@ -1,10 +1,34 @@
 import { gsap } from "gsap";
-import { useRef, useEffect } from "react";
+import { useRef, useLayoutEffect, useState } from "react";
 import EmailButton from "../ui/EmailButton";
+import { Particles } from "@/components/ui/particles";
 import { ReactTyped } from "react-typed";
 import star from "/src/assets/images/star.png";
 import { trackEvent } from "../../utils/analytics.js";
 import { prefersReducedMotion } from "../../utils/motion.js";
+
+function measureFrameBudget() {
+  return new Promise((resolve) => {
+    const deltas = [];
+    let last = performance.now();
+    let count = 0;
+
+    const tick = (now) => {
+      deltas.push(now - last);
+      last = now;
+      count += 1;
+      if (count < 6) {
+        requestAnimationFrame(tick);
+      } else {
+        const usable = deltas.slice(1);
+        const avg = usable.reduce((a, b) => a + b, 0) / usable.length;
+        resolve(avg);
+      }
+    };
+
+    requestAnimationFrame(tick);
+  });
+}
 
 export default function Hero() {
   // Refs for the elements we animate with GSAP on mount
@@ -14,6 +38,7 @@ export default function Hero() {
   const scrollRef = useRef(null);
   const starRef = useRef(null);
   const isStarSpinningRef = useRef(false);
+  const [particlesConfig, setParticlesConfig] = useState(null);
 
   const handleResumeClick = (label = "Hero Resume") => {
     trackEvent({
@@ -56,70 +81,153 @@ export default function Hero() {
     );
   };
 
-  useEffect(() => {
+  //Create the particles effect
+  useLayoutEffect(() => {
+    let cancelled = false;
+
+    const enableParticles = (lowPower) => {
+      if (cancelled || prefersReducedMotion()) return;
+      setParticlesConfig({
+        quantity: lowPower ? 80 : 170,
+        size: lowPower ? 0.65 : 0.85,
+      });
+    };
+
+    const killHeroTweens = () => {
+      if (nameRef.current) {
+        gsap.killTweensOf(nameRef.current);
+        gsap.killTweensOf(nameRef.current.querySelectorAll(".hero-char"));
+      }
+      if (introRef.current) gsap.killTweensOf(introRef.current);
+      if (artRef.current) gsap.killTweensOf(artRef.current);
+      if (scrollRef.current) gsap.killTweensOf(scrollRef.current);
+    };
+
+    const chars = nameRef.current
+      ? nameRef.current.querySelectorAll(".hero-char")
+      : [];
     const reducedMotion = prefersReducedMotion();
 
-    // Drop each letter of the name in with a staggered blur/scale effect
-    if (nameRef.current) {
-      const chars = nameRef.current.querySelectorAll(".hero-char");
-      if (reducedMotion) {
-        gsap.set(chars, { opacity: 1, yPercent: 0, scaleY: 1, filter: "blur(0px)" });
-      } else {
-        const isCompact = window.innerHeight < 750;
-        gsap.fromTo(
-          chars,
-          {
-            yPercent: isCompact ? 0 : -120,
-            opacity: 0,
-            scaleY: isCompact ? 1.15 : 2.6,
-            filter: "blur(6px)",
-          },
-          {
-            yPercent: 0,
-            opacity: 1,
-            scaleY: 1,
-            filter: "blur(0px)",
-            duration: 1.1,
-            ease: "power3.out",
-            stagger: 0.07,
-          },
-        );
-      }
-    }
-    if (introRef.current) {
-      if (reducedMotion) {
-        gsap.set(introRef.current, { x: 0, opacity: 1 });
-      } else {
-        gsap.fromTo(
-          introRef.current,
-          { x: -30, opacity: 0 },
-          { x: 0, opacity: 1, duration: 1.2, ease: "power4.out", delay: 0.6 },
-        );
-      }
-    }
-    if (artRef.current) {
-      if (reducedMotion) {
-        gsap.set(artRef.current, { scale: 1, opacity: 1 });
-      } else {
-        gsap.fromTo(
-          artRef.current,
-          { scale: 0.96, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 1.6, ease: "power4.out", delay: 0.9 },
-        );
-      }
-    }
-    if (scrollRef.current) {
-      if (reducedMotion) {
-        gsap.set(scrollRef.current, { opacity: 1, y: 0 });
-      } else {
-        gsap.fromTo(
-          scrollRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 1, ease: "power4.out", delay: 1.2 },
-        );
-      }
+    if (reducedMotion) {
+      if (chars.length)
+        gsap.set(chars, { opacity: 1, yPercent: 0, clearProps: "transform" });
+      if (introRef.current) gsap.set(introRef.current, { x: 0, opacity: 1 });
+      if (artRef.current) gsap.set(artRef.current, { scale: 1, opacity: 1 });
+      if (scrollRef.current) gsap.set(scrollRef.current, { opacity: 1, y: 0 });
+      return;
     }
 
+    if (chars.length) {
+      gsap.set(chars, {
+        opacity: 0,
+        yPercent: window.innerHeight < 750 ? 12 : -80,
+        force3D: true,
+      });
+    }
+    if (introRef.current) {
+      gsap.set(introRef.current, { opacity: 0, x: -24, force3D: true });
+    }
+    if (artRef.current) {
+      gsap.set(artRef.current, { opacity: 0, scale: 0.97, force3D: true });
+    }
+    if (scrollRef.current) {
+      gsap.set(scrollRef.current, { opacity: 0, y: 16, force3D: true });
+    }
+
+    //Run the intro animation
+    const runIntro = async () => {
+      if (document.fonts?.ready) {
+        try {
+          await document.fonts.ready;
+        } catch {}
+      }
+      if (cancelled) return;
+
+      const avgFrameMs = await measureFrameBudget();
+      if (cancelled) return;
+
+      const lowPower = avgFrameMs > 24;
+      const fewerParticles =
+        lowPower ||
+        (typeof navigator.hardwareConcurrency === "number" &&
+          navigator.hardwareConcurrency <= 4);
+
+      if (chars.length) {
+        gsap.set(chars, { willChange: "transform, opacity" });
+
+        if (lowPower) {
+          gsap.set(chars, { opacity: 1, yPercent: 0, clearProps: "transform" });
+          gsap.fromTo(
+            nameRef.current,
+            { opacity: 0, y: 18 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              ease: "power2.out",
+              force3D: true,
+              onComplete: () => {
+                gsap.set(chars, { clearProps: "willChange" });
+                enableParticles(true);
+              },
+            },
+          );
+        } else {
+          gsap.to(chars, {
+            opacity: 1,
+            yPercent: 0,
+            duration: 1,
+            ease: "power3.out",
+            stagger: 0.05,
+            force3D: true,
+            onComplete: () => {
+              gsap.set(chars, { clearProps: "willChange" });
+              enableParticles(fewerParticles);
+            },
+          });
+        }
+      } else {
+        enableParticles(fewerParticles);
+      }
+
+      if (introRef.current) {
+        gsap.to(introRef.current, {
+          x: 0,
+          opacity: 1,
+          duration: lowPower ? 0.7 : 1.1,
+          ease: "power3.out",
+          delay: lowPower ? 0.15 : 0.45,
+          force3D: true,
+        });
+      }
+      if (artRef.current) {
+        gsap.to(artRef.current, {
+          scale: 1,
+          opacity: 1,
+          duration: lowPower ? 0.8 : 1.3,
+          ease: "power3.out",
+          delay: lowPower ? 0.2 : 0.7,
+          force3D: true,
+        });
+      }
+      if (scrollRef.current) {
+        gsap.to(scrollRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: lowPower ? 0.6 : 0.9,
+          ease: "power3.out",
+          delay: lowPower ? 0.3 : 1,
+          force3D: true,
+        });
+      }
+    };
+
+    runIntro();
+
+    return () => {
+      cancelled = true;
+      killHeroTweens();
+    };
   }, []);
 
   return (
@@ -128,6 +236,16 @@ export default function Hero() {
       className="relative flex min-h-screen w-full select-none items-start justify-center overflow-visible md:items-center"
       style={{ scrollMarginTop: 96 }}
     >
+      {/* Particles effect */}
+      {particlesConfig && (
+        <Particles
+          className="absolute inset-0 z-0"
+          quantity={particlesConfig.quantity}
+          ease={80}
+          color="#8C8C73"
+          size={particlesConfig.size}
+        />
+      )}
       <div
         className="z-10 flex w-full max-w-[1200px] flex-col items-center justify-start px-6 pb-8 pt-36 md:min-h-[80vh] md:justify-center md:pb-0 md:pt-24"
         style={{ scrollMarginTop: 96 }}
@@ -142,15 +260,17 @@ export default function Hero() {
               color: "#000",
               zIndex: 100,
               fontSize: "clamp(26px, 6.5vw, 88px)",
-              perspective: "800px",
             }}
           >
             {"DANIEL OSAWARU".split("").map((char, i) => (
               <span
                 key={i}
                 aria-hidden="true"
-                className="hero-char inline-block"
-                style={{ transformOrigin: "50% 100%" }}
+                className="hero-char inline-block opacity-0"
+                style={{
+                  transformOrigin: "50% 100%",
+                  backfaceVisibility: "hidden",
+                }}
               >
                 {char === " " ? "\u00A0" : char}
               </span>
@@ -252,7 +372,7 @@ export default function Hero() {
                 </span>
               </div>
 
-              {/* Fake command history for flavor */}
+              {/* Fake command history*/}
               <span style={{ fontSize: "1rem", lineHeight: "1.5" }}>
                 <span style={{ color: "#ffffff" }}>user:~$</span>{" "}
                 <span style={{ color: terminalText }}>
@@ -361,7 +481,7 @@ export default function Hero() {
           Looking for Full-Time Opportunities
         </p>
         <p className="text-4xl font-extrabold md:text-5xl lg:text-6xl">
-          Fall 2026
+          Dec 2026
         </p>
       </div>
     </section>

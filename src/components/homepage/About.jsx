@@ -67,7 +67,10 @@ export default function About() {
             >
               A brief intro, who am I?
             </h3>
-            <p ref={body} className="reveal-hidden translate-y-10 text-body-2 opacity-0">
+            <p
+              ref={body}
+              className="reveal-hidden translate-y-10 text-body-2 opacity-0"
+            >
               I am a software developer and data science master’s student based
               in Tempe, Arizona, born and raised in Toronto, Canada.
               <br></br>
@@ -87,7 +90,7 @@ export default function About() {
               friends.
               <br></br>
               <br></br>I am currently seeking full-time opportunities starting
-              Fall 2026. If you have a role that aligns with my skills and
+              Dec 2026. If you have a role that aligns with my skills and
               aspirations, please feel free to reach out!
               <br></br>
               <br></br>
