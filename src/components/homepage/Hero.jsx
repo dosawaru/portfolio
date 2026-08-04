@@ -1,7 +1,6 @@
 import { gsap } from "gsap";
-import { useRef, useLayoutEffect, useState } from "react";
+import { useRef, useLayoutEffect } from "react";
 import EmailButton from "../ui/EmailButton";
-import { Particles } from "@/components/ui/particles";
 import { ReactTyped } from "react-typed";
 import star from "/src/assets/images/star.png";
 import { trackEvent } from "../../utils/analytics.js";
@@ -38,7 +37,6 @@ export default function Hero() {
   const scrollRef = useRef(null);
   const starRef = useRef(null);
   const isStarSpinningRef = useRef(false);
-  const [particlesConfig, setParticlesConfig] = useState(null);
 
   const handleResumeClick = (label = "Hero Resume") => {
     trackEvent({
@@ -81,17 +79,9 @@ export default function Hero() {
     );
   };
 
-  //Create the particles effect
+  // Hero intro animation
   useLayoutEffect(() => {
     let cancelled = false;
-
-    const enableParticles = (lowPower) => {
-      if (cancelled || prefersReducedMotion()) return;
-      setParticlesConfig({
-        quantity: lowPower ? 80 : 170,
-        size: lowPower ? 0.65 : 0.85,
-      });
-    };
 
     const killHeroTweens = () => {
       if (nameRef.current) {
@@ -134,7 +124,6 @@ export default function Hero() {
       gsap.set(scrollRef.current, { opacity: 0, y: 16, force3D: true });
     }
 
-    //Run the intro animation
     const runIntro = async () => {
       if (document.fonts?.ready) {
         try {
@@ -147,10 +136,6 @@ export default function Hero() {
       if (cancelled) return;
 
       const lowPower = avgFrameMs > 24;
-      const fewerParticles =
-        lowPower ||
-        (typeof navigator.hardwareConcurrency === "number" &&
-          navigator.hardwareConcurrency <= 4);
 
       if (chars.length) {
         gsap.set(chars, { willChange: "transform, opacity" });
@@ -168,7 +153,6 @@ export default function Hero() {
               force3D: true,
               onComplete: () => {
                 gsap.set(chars, { clearProps: "willChange" });
-                enableParticles(true);
               },
             },
           );
@@ -182,12 +166,9 @@ export default function Hero() {
             force3D: true,
             onComplete: () => {
               gsap.set(chars, { clearProps: "willChange" });
-              enableParticles(fewerParticles);
             },
           });
         }
-      } else {
-        enableParticles(fewerParticles);
       }
 
       if (introRef.current) {
@@ -236,16 +217,6 @@ export default function Hero() {
       className="relative flex min-h-screen w-full select-none items-start justify-center overflow-visible md:items-center"
       style={{ scrollMarginTop: 96 }}
     >
-      {/* Particles effect */}
-      {particlesConfig && (
-        <Particles
-          className="absolute inset-0 z-0"
-          quantity={particlesConfig.quantity}
-          ease={80}
-          color="#8C8C73"
-          size={particlesConfig.size}
-        />
-      )}
       <div
         className="z-10 flex w-full max-w-[1200px] flex-col items-center justify-start px-6 pb-8 pt-36 md:min-h-[80vh] md:justify-center md:pb-0 md:pt-24"
         style={{ scrollMarginTop: 96 }}
