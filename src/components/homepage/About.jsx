@@ -85,9 +85,9 @@ export default function About() {
               developer intern).
               <br></br>
               <br></br>
-              Outside of coding and technology, I enjoy keeping up with sports,
-              learning new skills, and spending quality time with family and
-              friends.
+              Beyond technology and coding, I love following sports, continually
+              working on personal growth, and experimenting with new recipes in
+              the kitchen.
               <br></br>
               <br></br>I am currently seeking full-time opportunities starting
               Dec 2026. If you have a role that aligns with my skills and
