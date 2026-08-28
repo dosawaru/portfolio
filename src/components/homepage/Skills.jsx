@@ -45,21 +45,21 @@ export default function Skill() {
           skills
           title="the languages I speak"
           index={1}
-          description="I’m a big believer in using the right tool for the job. Whether it’s the strict typing of TypeScript and Java, the flexibility of Python, or the efficiency of Bash and SQL, I enjoy diving into the syntax that solves the problem at hand."
+          description="I mostly work in TypeScript and Python, but I am comfortable in Java and JavaScript too. I use SQL for databases and Bash for scripting — a lot of that came from coursework, side projects, and my co-op experiences."
           items={languages}
         />
         <Skills
           skills
           title="my digital toolbox"
           index={2}
-          description="I build and ship full-stack applications for modern web and mobile. Using frameworks like React and Flutter, paired with Supabase and Vercel, I focus on architecting scalable, user-friendly systems from the ground up and taking them all the way to the App Store."
+          description="I like building web and mobile apps that are functional and user-friendly. I have used React, Flutter, and Node.js on projects, and Supabase and Vercel to get them deployed. I also got hands-on with Docker and Kubernetes during my co-op when we migrated services to Azure."
           items={webSystems}
         />
         <Skills
           skills
           title="data & intelligence"
           index={3}
-          description="Data only matters if you can extract meaning and build intelligent experiences from it. I blend traditional ML tools like the Pandas ecosystem with modern AI integrations, including the Gemini API and voice-driven architectures, to bridge the gap between raw data and dynamic user experiences."
+          description="I am still improving my understanding of ML and AI, and I like working with data along the way. I use Pandas and scikit-learn for analysis, and I have been experimenting with the Gemini API and voice AI. I am focused on building things that are actually useful, not just running models for the sake of it."
           items={mlData}
         />
       </div>

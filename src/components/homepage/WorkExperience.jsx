@@ -37,23 +37,24 @@ export default function WorkExperience() {
     "- Coordinate and manage intramural sports for 500+ students, driving campus engagement and physical wellness",
     "- Manage student staff scheduling, performance, and day-to-day operations, as well as supporting the hiring and onboarding process",
     "- Maintain equipment inventory and track replacements for budget compliance",
+    "- Assist with hiring and onboarding process for student staff",
   ];
 
   const description0 = [
     "- Delivered live online instruction to 80+ students in Java, Python, Web, AI, and CAD; achieved 95% course completion",
-    "- Raised average student test scores by 20% through hands-on coding labs and structured feedback",
+    "- Raised average student test scores by 20% starting from the first week of the course through hands-on coding labs and structured feedback",
   ];
 
   const description1 = [
-    "- Built and launched 10+ responsive sites with WordPress, JavaScript, HTML/CSS, and REST APIs",
-    "- Improved accessibility and engagement by 30% via WCAG-compliant design and UX improvements",
+    "- Built and launched 10+ responsive sites using WordPress and JavaScript",
+    "- Improved accessibility and engagement by 30% by following WCAG-compliant design and UX improvements",
   ];
 
   const description2 = [
-    "- Developed Data Ethics Usage Framework web app (Angular/Node.js/REST) with auth and audit logging; used by 2,000+ employees for governance decisions",
+    "- Developed Data Ethics Usage Framework web app (Angular/Node.js/REST) with auth and audit logging; used by 2,000+ employees for governance decisions by following industry best practices and agile methodologies",
     "- Migrated Dockerized services to Azure AKS/DBaaS, cutting database costs by 30%",
     "- Automated monitoring and CI/CD with Python, Jenkins, and GitHub Actions; reduced manual work by 40% and sped up releases",
-    "- Led Agile/Scrum adoption; received Exceptional Student Award (top 10% of 1,500 co-op students)",
+    "- Ranked top 10% of 1,500 co-op students, receiving the Exceptional Student Award for contributions in full-stack software development and cross-functional collaboration",
   ];
 
   const description3 = [
