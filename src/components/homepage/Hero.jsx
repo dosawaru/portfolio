@@ -48,11 +48,12 @@ export default function Hero() {
 
   // Titles that cycle through the typing animation in the terminal
   const roles = [
-    "Data Scientist & Engineer.",
+    "Data Scientist.",
     "Full-Stack Software Engineer.",
     "Machine Learning Developer.",
-    "Builder of Intelligent Applications.",
-    "Developer who turns data into insight.",
+    "basketball enthusiast.",
+    "learner at heart.",
+    "developer who turns data into insights.",
   ];
 
   // Terminal window colors
@@ -366,8 +367,8 @@ export default function Hero() {
                   <ReactTyped
                     strings={roles}
                     typeSpeed={60}
-                    backSpeed={30}
-                    backDelay={1500}
+                    backSpeed={100}
+                    backDelay={2500}
                     loop
                     cursorChar="_"
                   />

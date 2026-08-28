@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "../../utils/motion.js";
 gsap.registerPlugin(ScrollTrigger);
 
 const GOAL_TEXT =
-  "My goal is to become a data-driven engineer who creates scalable and reliable digital solutions that address real challenges and drive meaningful impact for businesses and users.";
+  "My goal is to become a engineer who creates scalable and reliable solutions that address real challenges and drive meaningful impact to businesses and users.";
 
 const INACTIVE = "#D1D1C7";
 const ACTIVE = "#0E0E0C";
