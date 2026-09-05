@@ -72,16 +72,15 @@ export default function About() {
               className="reveal-hidden translate-y-10 text-body-2 opacity-0"
             >
               I am a software developer and data science master’s student based
-              in Tempe, Arizona, born and raised in Toronto, Canada.
+              in Tempe, Arizona, originally from Toronto, Canada.
               <br></br>
               <br></br> I am passionate about building applications, exploring
               cloud systems, and creating web experiences that are both
               functional and user-friendly. I am currently improving my
-              undersstanding in ML and AI and deepening my understanding of how
-              it works, continuously learning and experimenting with new
-              technologies. I look to help create solutions that not only solve
-              problems for everyday people but also enhance user experiences and
-              drive innovation.
+              understanding in ML, how it works, and continuously learning and
+              experimenting with new technologies. I look to help create
+              solutions that not only solve problems for everyday people but
+              also enhance user experiences and drive innovation.
               <br></br>
               <br></br>
               Beyond technology and coding, I love following sports, continually
