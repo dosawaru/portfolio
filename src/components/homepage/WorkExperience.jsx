@@ -3,19 +3,19 @@ import Heading from "../ui/Heading";
 
 export default function WorkExperience() {
   // Each role: [title, company, dates]. Paired with a matching description list below.
-  const experience00 = [
-    "Intramural Sports Coordinator",
+  const experience5 = [
+    "Intramural Sports Coordinator & Facility Supervisor",
     "@ ASU",
     "Aug 2025 — Present",
   ];
 
-  const experience0 = [
+  const experience4 = [
     "Computer Training Instructor",
     "@ ACCN",
     "Jun 2024 — Aug 2024",
   ];
 
-  const experience1 = [
+  const experience3 = [
     "Contract Web Developer",
     "@ STEM Montessori Academy of Canada",
     "Mar 2024 — Jun 2024",
@@ -27,25 +27,25 @@ export default function WorkExperience() {
     "May 2021 — Aug 2022",
   ];
 
-  const experience3 = [
+  const experience1 = [
     "Software Engineer Intern",
     "@ Andie-work",
     "Sep 2020 — Jan 2021",
   ];
 
-  const description00 = [
-    "- Coordinate and manage intramural sports for 500+ students, driving campus engagement and physical wellness",
-    "- Manage student staff scheduling, performance, and day-to-day operations, as well as supporting the hiring and onboarding process",
-    "- Maintain equipment inventory and track replacements for budget compliance",
-    "- Assist with hiring and onboarding process for student staff",
+  const description5 = [
+    "- Coordinate sports leagues and events for 500+ participants, driving campus engagement and wellness",
+    "- Supervise nightly operations and manage logistics for a team of 70+ student employees",
+    "- Conduct 50+ interviews over the summer to recruit, hire, and onboard 40 new student officials",
+    "- Maintain equipment inventory, enforce safety policies, and track budget compliance",
   ];
 
-  const description0 = [
+  const description4 = [
     "- Delivered live online instruction to 80+ students in Java, Python, Web, AI, and CAD; achieved 95% course completion",
     "- Raised average student test scores by 20% starting from the first week of the course through hands-on coding labs and structured feedback",
   ];
 
-  const description1 = [
+  const description3 = [
     "- Built and launched 10+ responsive sites using WordPress and JavaScript",
     "- Improved accessibility and engagement by 30% by following WCAG-compliant design and UX improvements",
   ];
@@ -57,10 +57,10 @@ export default function WorkExperience() {
     "- Ranked top 10% of 1,500 co-op students, receiving the Exceptional Student Award for contributions in full-stack software development and cross-functional collaboration",
   ];
 
-  const description3 = [
-    "- Optimized CI/CD with GitHub Actions, reducing build times by 20%",
-    "- Shipped cross-platform features with React Native and Django REST APIs",
-    "- Built and tuned REST APIs with Redux; improved reliability and increased engagement by 15%",
+  const description1 = [
+    "- Shipped cross-platform mobile features using React Native and Redux, writing unit tests to stabilize core releases",
+    "- Cut CI/CD build times by 20% by configuring GitHub Actions workflows for automated testing and deployment",
+    "- Integrated Django REST APIs and built reusable UI components, improving data reliability and app performance",
   ];
 
   return (
@@ -71,11 +71,11 @@ export default function WorkExperience() {
     >
       <Heading title="work experience" />
       <div className="space-y-14">
-        <Experience description={description00} items={experience00} />
-        <Experience description={description0} items={experience0} />
-        <Experience description={description1} items={experience1} />
-        <Experience description={description2} items={experience2} />
+        <Experience description={description5} items={experience5} />
+        <Experience description={description4} items={experience4} />
         <Experience description={description3} items={experience3} />
+        <Experience description={description2} items={experience2} />
+        <Experience description={description1} items={experience1} />
       </div>
     </section>
   );

@@ -46,7 +46,7 @@ export default function Projects({
             {tools}
           </p>
           {status && (
-            <p className="flex items-center justify-center rounded-full border border-secondary-600 bg-transparent px-5 py-1.5 text-body-3 font-medium text-secondary-600">
+            <p className="flex items-center justify-center rounded-full border border-secondary-600 bg-secondary-600 px-5 py-1.5 text-body-3 font-medium text-secondary-200">
               {status}
             </p>
           )}
