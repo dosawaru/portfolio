@@ -3,6 +3,12 @@ import Heading from "../ui/Heading";
 
 export default function WorkExperience() {
   // Each role: [title, company, dates]. Paired with a matching description list below.
+  const experience6 = [
+    "Lead Full-Stack Engineer",
+    "@ Thoughtsweep (Venture Devils-Backed Startup)",
+    "Nov 2025 - Sept 2026",
+  ];
+
   const experience5 = [
     "Intramural Sports Coordinator & Facility Supervisor",
     "@ ASU",
@@ -31,6 +37,13 @@ export default function WorkExperience() {
     "Software Engineer Intern",
     "@ Andie-work",
     "Sep 2020 — Jan 2021",
+  ];
+
+  const description6 = [
+    "- Shipped a mobile product from concept to App Store launch with 300+ users, acting as the primary individual contributor on a 5-person team to engineer the core full-stack architecture",
+    "- Cut server latency by 25% by architecting AWS EC2 infrastructure and a PHP/Laravel backend",
+    "- Enabled low-latency audio processing by architecting a real-time WebSocket streaming pipeline to the Gemini Live API, streaming 16 kHz audio for instant task generation",
+    "- Designed the core database schema and cross-platform UI, rapidly iterating features based on user feedback to deliver a responsive, clutter-free note-taking experience",
   ];
 
   const description5 = [
@@ -71,6 +84,7 @@ export default function WorkExperience() {
     >
       <Heading title="work experience" />
       <div className="space-y-14">
+        <Experience description={description6} items={experience6} />
         <Experience description={description5} items={experience5} />
         <Experience description={description4} items={experience4} />
         <Experience description={description3} items={experience3} />

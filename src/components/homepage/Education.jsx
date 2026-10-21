@@ -10,7 +10,7 @@ const schools = [
     location: "Tempe, AZ",
     degree: "M.S. in Data Science, Analytics, and Engineering",
     gpa: "3.6",
-    dates: "Jan 2025 — Present",
+    dates: "Jan 2025 — Dec 2026",
     courses: [
       "Data Processing at Scale",
       "Statistical Machine Learning",
