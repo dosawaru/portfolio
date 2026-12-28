@@ -46,6 +46,9 @@ export default function Hero() {
     });
   };
 
+  const intro =
+    "I'm a software engineer and data scientist building full-stack apps, machine learning, and data systems";
+
   // Titles that cycle through the typing animation in the terminal
   const roles = [
     "Data Scientist.",
@@ -250,17 +253,12 @@ export default function Hero() {
           </h1>
         </div>
 
-        {/* Quote + terminal + quote: three columns on desktop, stacked on mobile */}
+        {/* Intro + terminal + intro: three columns on desktop, stacked on mobile */}
         <div className="flex w-full flex-col items-center justify-start gap-4 md:flex-row md:items-start md:justify-center md:gap-8">
-          {/* Left column (desktop only): quote and resume button */}
+          {/* Left column (desktop only): intro and resume button */}
           <div className="w-full md:w-1/3 md:pl-4">
             <div className="hidden md:block">
-              <blockquote className="mt-4 max-w-xs italic text-secondary-700">
-                “Life is too short to get bogged down and be discouraged. You
-                have to keep moving. You have to keep going. Put one foot in
-                front of the other, smile and just keep on rolling.” <br />-
-                Kobe Bryant
-              </blockquote>
+              <p className="mt-4 max-w-xs text-secondary-700">{intro}</p>
               <a
                 href="/Daniel_Osawaru_Resume.pdf"
                 target="_blank"
@@ -378,15 +376,10 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right column: shows the quote + resume button on mobile only */}
+          {/* Right column: shows the intro + resume button on mobile only */}
           <div className="w-full md:flex md:w-1/3 md:flex-col md:items-start md:pl-2 ">
             <div className="p-bottom-1 mt-4 w-full px-6 pb-6 text-center md:hidden">
-              <blockquote className="mx-auto max-w-md italic text-secondary-700">
-                “Life is too short to get bogged down and be discouraged. You
-                have to keep moving. You have to keep going. Put one foot in
-                front of the other, smile and just keep on rolling.” <br />-
-                Kobe Bryant
-              </blockquote>
+              <p className="mx-auto max-w-md text-secondary-700">{intro}</p>
               <a
                 href="/Daniel_Osawaru_Resume.pdf"
                 target="_blank"
@@ -453,7 +446,7 @@ export default function Hero() {
           Looking for Full-Time Opportunities
         </p>
         <p className="text-4xl font-extrabold md:text-5xl lg:text-6xl">
-          Dec 2026
+          Jan 2027
         </p>
       </div>
     </section>

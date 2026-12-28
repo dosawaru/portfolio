@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "../../utils/motion.js";
 gsap.registerPlugin(ScrollTrigger);
 
 const GOAL_TEXT =
-  "My goal is to create practical, everyday applications that make life a little easier. I hope to build software that doesn't just function as intended, but has a meaningful, positive impact on the people using it.";
+  "My goal is to build practical software people actually use, the kind that makes an everyday task a little easier and works the way they need it to.";
 
 const INACTIVE = "#D1D1C7";
 const ACTIVE = "#0E0E0C";
