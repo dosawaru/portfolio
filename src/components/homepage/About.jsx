@@ -67,32 +67,33 @@ export default function About() {
             >
               A brief intro, who am I?
             </h3>
-            <p
+            <div
               ref={body}
               className="reveal-hidden translate-y-10 text-body-2 opacity-0"
             >
-              I am a software developer and data science master’s student based
-              in Tempe, Arizona, originally from Toronto, Canada.
-              <br></br>
-              <br></br> I am passionate about building applications, exploring
-              cloud systems, and creating web experiences that are both
-              functional and user-friendly. I am currently improving my
-              understanding in ML, how it works, and continuously learning and
-              experimenting with new technologies. I look to help create
-              solutions that not only solve problems for everyday people but
-              also enhance user experiences and drive innovation.
-              <br></br>
-              <br></br>
-              Beyond technology and coding, I love following sports, continually
-              working on personal growth, and experimenting with new recipes in
-              the kitchen.
-              <br></br>
-              <br></br>I am currently seeking full-time opportunities starting
-              Dec 2026. If you have a role that aligns with my skills and
-              aspirations, please feel free to reach out!
-              <br></br>
-              <br></br>
-            </p>
+              <p>
+                I am a software developer and data science master's graduate
+                based in Mesa, Arizona, originally from Toronto, Canada.
+                <br></br>
+                <br></br> I build applications, cloud systems, and machine
+                learning projects. Recent work includes ThoughtSweep, a mobile
+                app I helped ship to the App Store, and an NBA pipeline that
+                rebuilds lineups from play-by-play data.
+                <br></br>
+                <br></br>
+                Beyond technology and coding, I love following sports,
+                continually working on personal growth, and experimenting with
+                new recipes in the kitchen.
+                <br></br>
+                <br></br>I am seeking full-time opportunities and available to
+                start now. If you have a role that aligns with my skills and
+                aspirations, please feel free to reach out!
+              </p>
+              <blockquote className="mt-6 border-l-2 border-secondary-700 pl-4 italic text-secondary-700">
+                “Everything negative, pressure, challenges, is all an
+                opportunity for me to rise.” <br />- Kobe Bryant
+              </blockquote>
+            </div>
           </div>
         </div>
       </div>
