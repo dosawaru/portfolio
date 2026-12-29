@@ -81,12 +81,17 @@ export default function Experience({
         className="reveal-hidden translate-y-10 select-none leading-tight text-secondary-600 opacity-0"
       >
         {items.map((item, index) => {
+          const isDate = index === items.length - 1;
+          const isLocation = !skills && index > 1 && !isDate;
+          const dateSpacing = !skills && index > 2 ? "mt-1" : "mt-3";
           return (
             <p
               key={index}
-              className={`font-general text-special font-bold transition-colors duration-300 ${
-                index === items.length - 1
-                  ? "mt-3 text-lg text-accent-200 sm:text-base [.theme-dark_&]:text-secondary-100"
+              className={`font-general font-bold transition-colors duration-300 ${
+                isLocation ? "" : "text-special"
+              } ${
+                isDate || isLocation
+                  ? `${dateSpacing} text-lg text-accent-200 sm:text-base [.theme-dark_&]:text-secondary-100`
                   : ""
               }`}
             >
@@ -131,7 +136,8 @@ export default function Experience({
               description.map((line, i) => {
                 // Pull out numbers like 30%, 2,000+ or 95% so we can bold them
                 const numberTokenRegex = /^\d{1,3}(?:[,\d]*)(?:\+|%)?$/;
-                const splitRegex = /(\b\d{1,3}(?:[,\d]*)(?:\+|%)?)/g;
+                const splitRegex =
+                  /(\b\d{1,3}(?:,?\d)*(?:\+|%|(?![A-Za-z\d])))/g;
                 const parts = line.split(splitRegex).filter(Boolean);
 
                 return (
