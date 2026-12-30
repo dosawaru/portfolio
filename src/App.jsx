@@ -15,6 +15,9 @@ import Footer from "./components/ui/Footer";
 import { Particles } from "./components/ui/particles";
 import { prefersReducedMotion } from "./utils/motion.js";
 
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 function measureFrameBudget() {
   return new Promise((resolve) => {
     const deltas = [];

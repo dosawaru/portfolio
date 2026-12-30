@@ -190,7 +190,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full select-none items-start justify-center overflow-visible md:items-center"
+      className="relative flex min-h-[100svh] w-full select-none items-start justify-center overflow-visible md:items-center"
       style={{ scrollMarginTop: 96 }}
     >
       <div

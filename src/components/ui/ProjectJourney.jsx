@@ -436,7 +436,7 @@ export default function ProjectJourney({
             }`}
           >
             <div
-              className={`h-[200px] w-full overflow-hidden rounded-xl border border-accent-400 bg-secondary-600 sm:h-auto ${
+              className={`h-[200px] w-full overflow-hidden rounded-xl border border-accent-400 bg-accent-400 sm:h-auto ${
                 moment.video
                   ? "sm:aspect-[2/1]"
                   : "sm:aspect-[15/11]"
