@@ -124,32 +124,31 @@ export default function NavBar({ sectionRefs }) {
     const section = sectionRefs.find((s) => s && s.id === "works");
     if (!section) return;
 
-    const syncTheme = ({ start, end }) => {
+    const syncTheme = () => {
       const y = window.scrollY;
+      const { top, bottom } = section.getBoundingClientRect();
+      const exitLine =
+        window.innerWidth >= 768
+          ? window.innerHeight * 0.4
+          : navBar.current?.offsetHeight ?? 96;
+      const start = y + top - window.innerHeight * 0.35;
+      const end = y + bottom - exitLine;
       const inside = y >= start && y < end;
 
       const dark = inside && !isPassing(start, end);
       document.documentElement.classList.toggle("theme-dark", dark);
     };
 
-    const trigger = ScrollTrigger.create({
-      trigger: section,
-      start: "top 35%",
-      end: () => {
-        if (window.innerWidth >= 768) return "bottom 40%";
-        const nav = document.querySelector("header")?.offsetHeight ?? 96;
-        return `bottom ${nav}px`;
-      },
-      invalidateOnRefresh: true,
-      onUpdate: syncTheme,
-      onToggle: syncTheme,
-      onRefresh: syncTheme,
-    });
-
-    ScrollTrigger.refresh();
+    const observer = new ResizeObserver(syncTheme);
+    observer.observe(document.body);
+    window.addEventListener("scroll", syncTheme, { passive: true });
+    window.addEventListener("resize", syncTheme);
+    syncTheme();
 
     return () => {
-      trigger.kill();
+      observer.disconnect();
+      window.removeEventListener("scroll", syncTheme);
+      window.removeEventListener("resize", syncTheme);
       document.documentElement.classList.remove("theme-dark");
     };
   }, [sectionRefs]);
