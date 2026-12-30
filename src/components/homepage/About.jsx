@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 import profileImg from "/src/assets/images/profile.jpg";
-import { ScrollTrigger } from "gsap/all";
 import { gsap } from "gsap";
 import Heading from "../ui/Heading";
 import { prefersReducedMotion } from "../../utils/motion.js";
+import { revealOnScroll } from "../../utils/reveal.js";
 
 export default function About() {
   const profile = useRef(null);
@@ -17,27 +17,20 @@ export default function About() {
       return;
     }
 
-    const trigger = ScrollTrigger.create({
-      trigger: aboutSection.current,
-      start: "top 400px",
-      animation: gsap
-        .timeline()
-        .to(
-          heading.current,
-          { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0,
-        )
-        .to(
-          body.current,
-          { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0.2,
-        ),
+    const animation = gsap
+      .timeline()
+      .to(
+        heading.current,
+        { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
+        0,
+      )
+      .to(
+        body.current,
+        { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
+        0.2,
+      );
 
-      toggleActions: "play none none none",
-    });
-    ScrollTrigger.refresh();
-
-    return () => trigger.kill();
+    return revealOnScroll(aboutSection.current, animation, 400);
   }, [aboutSection]);
 
   return (

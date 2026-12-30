@@ -14,6 +14,7 @@ import Contact from "./components/homepage/Contact";
 import Footer from "./components/ui/Footer";
 import { Particles } from "./components/ui/particles";
 import { prefersReducedMotion } from "./utils/motion.js";
+import { revealOnScroll } from "./utils/reveal.js";
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -59,31 +60,24 @@ const App = () => {
       return;
     }
 
-    const triggers = [];
+    const cleanups = [];
     sectionHeadings.forEach((heading) => {
       const headings = heading.querySelectorAll(".heading");
 
       headings.forEach((individualHeading) => {
-        triggers.push(
-          ScrollTrigger.create({
-            trigger: heading,
-            start: "top 550px",
-            end: "bottom 550px",
-            animation: gsap.to(individualHeading, {
-              opacity: 1,
-              y: 0,
-              ease: "power4.out",
-              duration: 1,
-            }),
-            toggleActions: "play none none none",
-          }),
-        );
+        const animation = gsap.to(individualHeading, {
+          opacity: 1,
+          y: 0,
+          ease: "power4.out",
+          duration: 1,
+        });
+        cleanups.push(revealOnScroll(heading, animation, 550));
       });
     });
 
     ScrollTrigger.refresh();
 
-    return () => triggers.forEach((trigger) => trigger.kill());
+    return () => cleanups.forEach((cleanup) => cleanup());
   }, []);
 
   useEffect(() => {

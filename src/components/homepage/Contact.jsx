@@ -1,10 +1,10 @@
 import { Icon } from "@iconify/react";
 import { useEffect, useState, useRef } from "react";
-import { ScrollTrigger } from "gsap/all";
 import { gsap } from "gsap";
 import Heading from "../ui/Heading";
 import { trackEvent } from "../../utils/analytics.js";
 import { prefersReducedMotion } from "../../utils/motion.js";
+import { revealOnScroll } from "../../utils/reveal.js";
 
 export default function Contact() {
   const [time, setTime] = useState(
@@ -32,28 +32,24 @@ export default function Contact() {
       return;
     }
 
-    const trigger = ScrollTrigger.create({
-      trigger: contactSection.current,
-      start: "180px bottom",
+    const animation = gsap
+      .timeline()
+      .to(
+        heading.current,
+        { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
+        0,
+      )
+      .to(
+        body.current,
+        { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
+        0.2,
+      );
 
-      animation: gsap
-        .timeline()
-        .to(
-          heading.current,
-          { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0,
-        )
-        .to(
-          body.current,
-          { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0.2,
-        ),
-
-      toggleActions: "play none none none",
-    });
-    ScrollTrigger.refresh();
-
-    return () => trigger.kill();
+    return revealOnScroll(
+      contactSection.current,
+      animation,
+      window.innerHeight - 180,
+    );
   }, [contactSection]);
 
   useEffect(() => {

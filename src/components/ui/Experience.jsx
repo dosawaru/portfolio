@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/all";
 import { useRef, useEffect } from "react";
 import { prefersReducedMotion } from "../../utils/motion.js";
+import { revealOnScroll } from "../../utils/reveal.js";
 
 export default function Experience({
   title,
@@ -56,15 +56,7 @@ export default function Experience({
       0.5,
     );
 
-    const trigger = ScrollTrigger.create({
-      trigger: experiences.current,
-      start: "150px bottom",
-      animation: tl,
-      toggleActions: "play none none none",
-    });
-    ScrollTrigger.refresh();
-
-    return () => trigger.kill();
+    return revealOnScroll(experiences.current, tl, window.innerHeight - 150);
   }, [experiences, skills]);
 
   return (

@@ -1,8 +1,8 @@
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/all";
 import { useRef, useEffect } from "react";
 import Heading from "../ui/Heading";
 import { prefersReducedMotion } from "../../utils/motion.js";
+import { isTouchDevice, revealOnScroll } from "../../utils/reveal.js";
 
 const schools = [
   {
@@ -59,13 +59,7 @@ export default function Education() {
     gsap.set(dots.current, { autoAlpha: 0 });
     gsap.set(lines.current, { scaleY: 0, transformOrigin: "top center" });
 
-    const timelineTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section.current,
-        start: "150px bottom",
-        toggleActions: "play none none none",
-      },
-    });
+    const timelineTl = gsap.timeline();
 
     const firstDot = dots.current[0];
     const connectorLine = lines.current[0];
@@ -104,15 +98,15 @@ export default function Education() {
         duration: 1.1,
         stagger: 0.15,
       },
-      "-=0.3",
+      // on touch the cards don't wait for the line to draw
+      isTouchDevice() ? 0 : "-=0.3",
     );
 
-    ScrollTrigger.refresh();
-
-    return () => {
-      timelineTl.scrollTrigger?.kill();
-      timelineTl.kill();
-    };
+    return revealOnScroll(
+      section.current,
+      timelineTl,
+      window.innerHeight - 150,
+    );
   }, []);
 
   return (
