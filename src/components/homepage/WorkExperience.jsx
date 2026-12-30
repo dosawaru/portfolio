@@ -13,13 +13,13 @@ export default function WorkExperience() {
   const experience6 = [
     "Lead Full-Stack Engineer",
     "@ Thoughtsweep (Venture Devils-Backed Startup)",
-    "Nov 2025 - Sept 2026",
+    "Nov 2025 — Sep 2026",
   ];
 
   const experience5 = [
     "Intramural Sports Coordinator & Facility Supervisor",
     "@ ASU",
-    "Aug 2025 — Present",
+    "Aug 2025 — Dec 2026",
   ];
 
   const experience4 = [
@@ -53,17 +53,15 @@ export default function WorkExperience() {
   ];
 
   const description6 = [
-    "- Shipped a mobile product from concept to App Store launch with 300+ users, acting as the primary individual contributor on a 5-person team to engineer the core full-stack architecture",
+    "- Shipped a mobile product from concept to App Store launch with 300+ users and owned the core full-stack architecture as the primary engineer on a 5-person team",
     "- Cut server latency by 25% by architecting AWS EC2 infrastructure and a PHP/Laravel backend",
-    "- Enabled low-latency audio processing by architecting a real-time WebSocket streaming pipeline to the Gemini Live API, streaming 16 kHz audio for instant task generation",
+    "- Enabled low-latency audio processing by building a real-time WebSocket streaming pipeline to the Gemini Live API, streaming 16 kHz audio for instant task generation",
     "- Designed the core database schema and cross-platform UI, rapidly iterating features based on user feedback to deliver a responsive, clutter-free note-taking experience",
   ];
 
   const description5 = [
-    "- Coordinate sports leagues and events for 500+ participants, driving campus engagement and wellness",
-    "- Supervise nightly operations and manage logistics for a team of 70+ student employees",
-    "- Conduct 50+ interviews over the summer to recruit, hire, and onboard 40 new student officials",
-    "- Maintain equipment inventory, enforce safety policies, and track budget compliance",
+    "- Coordinated sports leagues and events for 500+ participants and supervised nightly operations and logistics for a team of 70+ student employees",
+    "- Conducted 50+ interviews to recruit, hire, and onboard 40 new student officials; maintained equipment inventory, safety compliance, and budget tracking",
   ];
 
   const description4 = [
@@ -73,12 +71,12 @@ export default function WorkExperience() {
 
   const description3 = [
     "- Built and launched 10+ responsive sites using WordPress and JavaScript",
-    "- Improved accessibility and engagement by 30% by following WCAG-compliant design and UX improvements",
+    "- Improved accessibility and engagement by 30% with WCAG-compliant design changes",
   ];
 
   const description2 = [
-    "- Developed Data Ethics Usage Framework web app (Angular/Node.js/REST) with auth and audit logging; used by 2,000+ employees for governance decisions by following industry best practices and agile methodologies",
-    "- Migrated Dockerized services to Azure AKS/DBaaS, cutting database costs by 30%",
+    "- Developed Data Ethics Usage Framework web app (Angular/Node.js/REST) with auth and audit logging; used by 2,000+ employees for governance decisions",
+    "- Containerized microservices with Docker and Kubernetes on OpenShift",
     "- Automated monitoring and CI/CD with Python, Jenkins, and GitHub Actions; reduced manual work by 40% and sped up releases",
     "- Ranked top 10% of 1,500 co-op students, receiving the Exceptional Student Award for contributions in full-stack software development and cross-functional collaboration",
   ];
