@@ -35,9 +35,15 @@
     font-style: normal;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
     * {
       cursor: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-none {
+      cursor: auto;
     }
   }
   a,

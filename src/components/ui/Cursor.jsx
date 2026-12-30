@@ -14,11 +14,11 @@ export default function Cursor() {
 
     const tl = gsap.timeline({ paused: true });
 
-    tl.to(curs.current, { height: "112px", width:"112px", ease: "expo.inOut" }).to(
-      svg.current,
-      { opacity: 1, width: "96px", height:"96px" },
-      0
-    );
+    tl.to(curs.current, {
+      height: "112px",
+      width: "112px",
+      ease: "expo.inOut",
+    }).to(svg.current, { opacity: 1, width: "96px", height: "96px" }, 0);
 
     images.forEach((img) => {
       img.addEventListener("mouseenter", function () {
@@ -29,7 +29,7 @@ export default function Cursor() {
         tl.reverse();
         tl.eventCallback("onReverseComplete", function () {
           gsap.set(svg.current, { opacity: 0 });
-          gsap.set(curs.current, { height: "12px", width:"12px" });
+          gsap.set(curs.current, { height: "12px", width: "12px" });
         });
       });
     });
@@ -45,6 +45,7 @@ export default function Cursor() {
   }, []);
 
   const { x, y } = cursor;
+  if (prefersReducedMotion()) return null;
 
   return (
     <div
