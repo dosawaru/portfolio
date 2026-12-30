@@ -152,6 +152,14 @@
     animation: subtle-blink 2.5s ease-in-out infinite;
   }
 
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .hover-grow {
     transition: transform 180ms ease-in-out;
   }
