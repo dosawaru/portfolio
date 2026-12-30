@@ -67,6 +67,24 @@ export default function Role({ forwardedRef }) {
       if (cursor) gsap.to(cursor, { opacity: 0, duration });
     };
 
+    const mixColor = gsap.utils.interpolate(INACTIVE, ACTIVE);
+    const clamp01 = gsap.utils.clamp(0, 1);
+    let lastIndex = 0;
+
+    const paintLetters = (progress) => {
+      const position = progress * letters.length;
+      const index = Math.min(Math.floor(position), letters.length - 1);
+
+      placeCursor(letters[index]);
+
+      const from = Math.min(lastIndex, index);
+      const to = Math.max(lastIndex, index);
+      for (let i = from; i <= to; i++) {
+        letters[i].style.color = mixColor(clamp01(position - i));
+      }
+      lastIndex = index;
+    };
+
     const st = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: "center center",
@@ -75,32 +93,7 @@ export default function Role({ forwardedRef }) {
       pinSpacing: true,
       scrub: true,
       refreshPriority: 1,
-      onUpdate: (self) => {
-        const p = self.progress;
-        const n = letters.length;
-        let activeLetter = letters[0];
-
-        letters.forEach((letter, i) => {
-          const start = i / n;
-          const end = (i + 1) / n;
-
-          if (p >= end) {
-            gsap.set(letter, { color: ACTIVE });
-            activeLetter = letter;
-          } else if (p > start) {
-            const local = (p - start) / (end - start);
-            gsap.set(letter, {
-              color: gsap.utils.interpolate(INACTIVE, ACTIVE, local),
-            });
-            activeLetter = letter;
-          } else {
-            gsap.set(letter, { color: INACTIVE });
-          }
-        });
-
-        if (p >= 1) activeLetter = letters[n - 1];
-        placeCursor(activeLetter);
-      },
+      onUpdate: (self) => paintLetters(self.progress),
       onEnter: showCursor,
       onEnterBack: showCursor,
       onLeave: () => hideCursor(0.25),

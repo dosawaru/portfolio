@@ -32,7 +32,7 @@ export default function Contact() {
       return;
     }
 
-    ScrollTrigger.create({
+    const trigger = ScrollTrigger.create({
       trigger: contactSection.current,
       start: "180px bottom",
 
@@ -52,6 +52,8 @@ export default function Contact() {
       toggleActions: "play none none none",
     });
     ScrollTrigger.refresh();
+
+    return () => trigger.kill();
   }, [contactSection]);
 
   useEffect(() => {

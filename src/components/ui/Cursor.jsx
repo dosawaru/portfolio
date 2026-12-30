@@ -14,7 +14,7 @@ export default function Cursor() {
 
     const tl = gsap.timeline({ paused: true });
 
-    tl.to(curs.current, { height: "112px", width:"112px", ease: "expo.inout" }).to(
+    tl.to(curs.current, { height: "112px", width:"112px", ease: "expo.inOut" }).to(
       svg.current,
       { opacity: 1, width: "96px", height:"96px" },
       0

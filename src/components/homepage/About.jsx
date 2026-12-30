@@ -17,7 +17,7 @@ export default function About() {
       return;
     }
 
-    ScrollTrigger.create({
+    const trigger = ScrollTrigger.create({
       trigger: aboutSection.current,
       start: "top 400px",
       animation: gsap
@@ -36,6 +36,8 @@ export default function About() {
       toggleActions: "play none none none",
     });
     ScrollTrigger.refresh();
+
+    return () => trigger.kill();
   }, [aboutSection]);
 
   return (
@@ -43,7 +45,7 @@ export default function About() {
       ref={aboutSection}
       aria-label="about me"
       id="about"
-      className="my-24 overflow-hidden md:my-32"
+      className="my-24 overflow-clip md:my-32"
     >
       <Heading title="about me" />
       <div className="mt-10 flex flex-col items-start gap-8 md:flex-row lg:gap-10 ">
@@ -51,10 +53,10 @@ export default function About() {
           <img
             ref={profile}
             loading="lazy"
-            className="aspect-square h-auto w-full rounded-md object-cover object-center md:aspect-auto"
+            className="aspect-square h-auto w-full rounded-md object-cover object-center md:aspect-[793/634]"
             src={profileImg}
-            width="600"
-            height="800"
+            width="793"
+            height="634"
             alt="portrait image of daniel"
           />
         </div>

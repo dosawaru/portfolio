@@ -56,13 +56,15 @@ export default function Experience({
       0.5,
     );
 
-    ScrollTrigger.create({
+    const trigger = ScrollTrigger.create({
       trigger: experiences.current,
       start: "150px bottom",
       animation: tl,
       toggleActions: "play none none none",
     });
     ScrollTrigger.refresh();
+
+    return () => trigger.kill();
   }, [experiences, skills]);
 
   return (

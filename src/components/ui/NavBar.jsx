@@ -8,6 +8,7 @@ import {
   scrollToElement,
   setLenis,
   getScrollTarget,
+  isPassing,
 } from "../../utils/scroll.js";
 
 const navLinks = [
@@ -21,8 +22,6 @@ const navLinks = [
 export default function NavBar({ sectionRefs }) {
   const navBar = useRef(null);
   const logo = useRef(null);
-  const cta = useRef(null);
-  const menu = useRef(null);
   const lenisRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   gsap.registerPlugin(ScrollTrigger);
@@ -125,19 +124,21 @@ export default function NavBar({ sectionRefs }) {
     const section = sectionRefs.find((s) => s && s.id === "works");
     if (!section) return;
 
+    const syncTheme = ({ start, end }) => {
+      const y = window.scrollY;
+      const inside = y >= start && y < end;
+
+      const dark = inside && !isPassing(start, end);
+      document.documentElement.classList.toggle("theme-dark", dark);
+    };
+
     const trigger = ScrollTrigger.create({
       trigger: section,
       start: "top 35%",
       end: "bottom 40%",
-      animation: gsap
-        .timeline({ defaults: { duration: 0.8, ease: "power2.out" } })
-        .to(navBar.current, { color: "#DDDDD5", backgroundColor: "#0E0E0C" })
-        .to(cta.current, { backgroundColor: "#D1D1C7", color: "#0E0E0C" }, 0)
-        .to(menu.current, { backgroundColor: "rgba(14, 14, 12, 0.85)" }, 0)
-        .to(".bg-secondary-100", { backgroundColor: "#0E0E0C" }, 0),
-      toggleActions: "restart reverse restart reverse",
-      onToggle: (self) =>
-        document.documentElement.classList.toggle("theme-dark", self.isActive),
+      onUpdate: syncTheme,
+      onToggle: syncTheme,
+      onRefresh: syncTheme,
     });
 
     ScrollTrigger.refresh();
@@ -151,7 +152,7 @@ export default function NavBar({ sectionRefs }) {
   return (
     <header
       ref={navBar}
-      className="fixed top-0 z-50 flex w-full -translate-y-full items-center justify-between bg-secondary-100 px-5 py-5"
+      className="theme-surface fixed top-0 z-50 flex w-full -translate-y-full items-center justify-between bg-secondary-100 px-5 py-5"
     >
       <div className="min-w-0 max-w-[52%] shrink sm:max-w-none">
         <div className="flex items-start space-x-3 text-body-4 text-secondary-700">
@@ -213,8 +214,7 @@ export default function NavBar({ sectionRefs }) {
             </a>
           ))}
           <a
-            ref={cta}
-            className="button group relative hidden hover:bg-transparent xl:block"
+            className="theme-cta button group relative hidden hover:bg-transparent xl:block"
             href="#contact"
           >
             <span className="relative w-fit">
@@ -251,7 +251,6 @@ export default function NavBar({ sectionRefs }) {
       </nav>
 
       <div
-        ref={menu}
         id="mobile-menu"
         className={`absolute left-0 top-full w-full overflow-hidden bg-secondary-100/80 shadow-lg backdrop-blur-sm transition-[max-height,opacity] duration-300 ease-in-out lg:hidden ${
           menuOpen

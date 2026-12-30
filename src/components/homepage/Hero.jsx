@@ -32,6 +32,7 @@ function measureFrameBudget() {
 export default function Hero() {
   const nameRef = useRef(null);
   const introRef = useRef(null);
+  const introMobileRef = useRef(null);
   const artRef = useRef(null);
   const scrollRef = useRef(null);
   const starRef = useRef(null);
@@ -82,13 +83,15 @@ export default function Hero() {
 
   useLayoutEffect(() => {
     let cancelled = false;
+    // desktop and mobile each have their own copy of the intro
+    const intros = [introRef.current, introMobileRef.current];
 
     const killHeroTweens = () => {
       if (nameRef.current) {
         gsap.killTweensOf(nameRef.current);
         gsap.killTweensOf(nameRef.current.querySelectorAll(".hero-char"));
       }
-      if (introRef.current) gsap.killTweensOf(introRef.current);
+      gsap.killTweensOf(intros);
       if (artRef.current) gsap.killTweensOf(artRef.current);
       if (scrollRef.current) gsap.killTweensOf(scrollRef.current);
     };
@@ -101,7 +104,7 @@ export default function Hero() {
     if (reducedMotion) {
       if (chars.length)
         gsap.set(chars, { opacity: 1, yPercent: 0, clearProps: "transform" });
-      if (introRef.current) gsap.set(introRef.current, { x: 0, opacity: 1 });
+      gsap.set(intros, { x: 0, opacity: 1 });
       if (artRef.current) gsap.set(artRef.current, { scale: 1, opacity: 1 });
       if (scrollRef.current) gsap.set(scrollRef.current, { opacity: 1, y: 0 });
       return;
@@ -114,9 +117,7 @@ export default function Hero() {
         force3D: true,
       });
     }
-    if (introRef.current) {
-      gsap.set(introRef.current, { opacity: 0, x: -24, force3D: true });
-    }
+    gsap.set(intros, { opacity: 0, x: -24, force3D: true });
     if (artRef.current) {
       gsap.set(artRef.current, { opacity: 0, scale: 0.97, force3D: true });
     }
@@ -171,16 +172,14 @@ export default function Hero() {
         }
       }
 
-      if (introRef.current) {
-        gsap.to(introRef.current, {
-          x: 0,
-          opacity: 1,
-          duration: lowPower ? 0.7 : 1.1,
-          ease: "power3.out",
-          delay: lowPower ? 0.15 : 0.45,
-          force3D: true,
-        });
-      }
+      gsap.to(intros, {
+        x: 0,
+        opacity: 1,
+        duration: lowPower ? 0.7 : 1.1,
+        ease: "power3.out",
+        delay: lowPower ? 0.15 : 0.45,
+        force3D: true,
+      });
       if (artRef.current) {
         gsap.to(artRef.current, {
           scale: 1,
@@ -250,7 +249,7 @@ export default function Hero() {
 
         <div className="flex w-full flex-col items-center justify-start gap-4 md:flex-row md:items-start md:justify-center md:gap-8">
           <div className="w-full md:w-1/3 md:pl-4">
-            <div className="hidden md:block">
+            <div ref={introRef} className="hidden md:block">
               <p className="mt-4 max-w-xs text-secondary-700">{intro}</p>
               <a
                 href="/Daniel_Osawaru_Resume.pdf"
@@ -266,6 +265,7 @@ export default function Hero() {
 
           <div className="z-30 flex w-full items-center justify-center md:w-1/3">
             <div
+              ref={artRef}
               className="mt-2 h-[280px] w-[clamp(200px,42vw,300px)] rounded-xl p-5 md:h-[250px] md:w-[350px]"
               onMouseEnter={handleTerminalMouseEnter}
               style={{
@@ -366,7 +366,10 @@ export default function Hero() {
           </div>
 
           <div className="w-full md:flex md:w-1/3 md:flex-col md:items-start md:pl-2 ">
-            <div className="p-bottom-1 mt-4 w-full px-6 pb-6 text-center md:hidden">
+            <div
+              ref={introMobileRef}
+              className="p-bottom-1 mt-4 w-full px-6 pb-6 text-center md:hidden"
+            >
               <p className="mx-auto max-w-md text-secondary-700">{intro}</p>
               <a
                 href="/Daniel_Osawaru_Resume.pdf"

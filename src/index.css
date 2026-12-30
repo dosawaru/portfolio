@@ -129,6 +129,41 @@
 }
 
 @layer utilities {
+  .theme-surface,
+  .theme-cta,
+  #mobile-menu {
+    transition:
+      background-color 0.8s ease,
+      color 0.8s ease;
+  }
+
+  html.theme-dark .theme-surface {
+    background-color: #0e0e0c;
+  }
+
+  html.theme-dark header.theme-surface {
+    color: #ddddd5;
+  }
+
+  html.theme-dark .theme-cta {
+    background-color: #d1d1c7;
+    color: #0e0e0c;
+  }
+
+  html.theme-dark #mobile-menu {
+    background-color: rgba(14, 14, 12, 0.85);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-surface,
+    .theme-cta,
+    #mobile-menu {
+      transition: none;
+    }
+  }
+}
+
+@layer utilities {
   @keyframes subtle-blink {
     0% {
       opacity: 1;

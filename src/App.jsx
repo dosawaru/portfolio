@@ -56,26 +56,31 @@ const App = () => {
       return;
     }
 
+    const triggers = [];
     sectionHeadings.forEach((heading) => {
       const headings = heading.querySelectorAll(".heading");
 
       headings.forEach((individualHeading) => {
-        ScrollTrigger.create({
-          trigger: heading,
-          start: "top 550px",
-          end: "bottom 550px",
-          animation: gsap.to(individualHeading, {
-            opacity: 1,
-            y: 0,
-            ease: "power4.out",
-            duration: 1,
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: heading,
+            start: "top 550px",
+            end: "bottom 550px",
+            animation: gsap.to(individualHeading, {
+              opacity: 1,
+              y: 0,
+              ease: "power4.out",
+              duration: 1,
+            }),
+            toggleActions: "play none none none",
           }),
-          toggleActions: "play none none none",
-        });
+        );
       });
     });
 
     ScrollTrigger.refresh();
+
+    return () => triggers.forEach((trigger) => trigger.kill());
   }, []);
 
   useEffect(() => {
@@ -105,7 +110,7 @@ const App = () => {
   }, []);
 
   return (
-    <div className="relative bg-secondary-100">
+    <div className="theme-surface relative bg-secondary-100">
       {particlesConfig && (
         <Particles
           className="fixed inset-0 z-0"
