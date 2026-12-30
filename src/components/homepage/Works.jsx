@@ -5,9 +5,57 @@ import task from "/src/assets/images/task-management.webp";
 import ebook from "/src/assets/images/ebook.webp";
 import thoughtsweep from "/src/assets/images/thoughtsweep.webp";
 import nba from "/src/assets/images/nba-project.webp";
+import forestHotspots from "/src/assets/images/forest-foresight/01-alaska-hotspots.webp";
+import forestInterviews from "/src/assets/images/forest-foresight/02-customer-discovery.webp";
+import forestPipeline from "/src/assets/images/forest-foresight/03-pipeline.webp";
+import forestBusiness from "/src/assets/images/forest-foresight/04-business-case.webp";
+import forestDemoStill from "/src/assets/images/forest-foresight/05-virtual-prototype.webp";
+import forestDemo from "/src/assets/images/forest-foresight/05-virtual-prototype.mp4";
+import forestTeam from "/src/assets/images/forest-foresight/06-team.webp";
 
 import Projects from "../ui/Projects";
+import ProjectJourney from "../ui/ProjectJourney";
 import Heading from "../ui/Heading";
+
+const forestMoments = [
+  {
+    img: forestHotspots,
+    alt: "NASA satellite view of Alaska under wildfire smoke, with orange dots marking detected fires",
+    title: "False-alarm gap",
+    text: "Solar glare can look like fire from space. We estimated each false alarm costs $58,840",
+  },
+  {
+    img: forestInterviews,
+    alt: "Logos of the groups interviewed: Honeywell Aerospace, Bureau of Land Management, AICC, Drone Amplified, Southwest Fire Science Consortium, and Intel",
+    title: "Customer discovery",
+    text: "We set out to detect fires sooner. 15+ interviews showed us the bigger problem was false alarms",
+  },
+  {
+    img: forestPipeline,
+    alt: "Flowchart from weather and satellite data to a control station, alarm, operator, and drone, with video sent back",
+    title: "Pipeline & avionics",
+    text: "We designed a system that sends a long-range drone to check satellite alerts before crews go out",
+  },
+  {
+    img: forestBusiness,
+    alt: "Slide with a labeled drone drawing, a summary of the Drone-as-a-Service plan, and three steps: data inputs, UAV verification, response dispatch",
+    title: "Business case",
+    text: "Agencies pay one annual subscription, with no drones to own or maintain",
+  },
+  {
+    img: forestDemoStill,
+    video: forestDemo,
+    alt: "Unreal Engine 5 simulation of a drone flying over a forest toward a fire",
+    title: "Virtual prototypes",
+    text: "We simulated the full flight in Unreal Engine 5 and mocked up the dispatcher's dashboard",
+  },
+  {
+    img: forestTeam,
+    alt: "The three-person team standing beside a screen showing the Forest Foresight title slide",
+    title: "The team",
+    text: "I led the technical architecture and product strategy, and we pitched to Honeywell Aerospace three times",
+  },
+];
 
 export default function Works({ forwardedRef }) {
   return (
@@ -17,8 +65,17 @@ export default function Works({ forwardedRef }) {
       className="nav-change my-24 overflow-hidden md:my-32"
     >
       <Heading title="Projects" darkReadable />
-      {/* Each project sits in the 12-col grid; the col-span/pt values stagger them */}
-      <div className="mt-10 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">
+      <div className="mt-10">
+        <ProjectJourney
+          link="https://drive.google.com/drive/folders/1bIGzJNt4u4ehvSmJwiTy5AWBEFd2ET0U?usp=sharing"
+          name="Forest Foresight"
+          type="Capstone Project • Drone-as-a-Service • Product Strategy • Data Engineering"
+          year="2026"
+          tools="Unreal Engine 5"
+          moments={forestMoments}
+        />
+      </div>
+      <div className="mt-20 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">
         <div className="col-span-1 md:col-span-8 md:col-start-3">
           <Projects
             link=""

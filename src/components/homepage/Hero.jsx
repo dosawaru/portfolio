@@ -2,7 +2,6 @@ import { gsap } from "gsap";
 import { useRef, useLayoutEffect } from "react";
 import EmailButton from "../ui/EmailButton";
 import { ReactTyped } from "react-typed";
-import star from "/src/assets/images/star.png";
 import { trackEvent } from "../../utils/analytics.js";
 import { prefersReducedMotion } from "../../utils/motion.js";
 
@@ -35,8 +34,6 @@ export default function Hero() {
   const introMobileRef = useRef(null);
   const artRef = useRef(null);
   const scrollRef = useRef(null);
-  const starRef = useRef(null);
-  const isStarSpinningRef = useRef(false);
 
   const handleResumeClick = (label = "Hero Resume") => {
     trackEvent({
@@ -60,26 +57,6 @@ export default function Hero() {
 
   const terminalBackground = "#1a1a1a";
   const terminalText = "#00ff00";
-  const windowControlColor = "#bbbbbb";
-
-  const handleTerminalMouseEnter = () => {
-    if (isStarSpinningRef.current || !starRef.current) return;
-
-    isStarSpinningRef.current = true;
-    gsap.fromTo(
-      starRef.current,
-      { rotation: 0 },
-      {
-        rotation: 360,
-        duration: 1.5,
-        ease: "power2.inOut",
-        onComplete: () => {
-          gsap.set(starRef.current, { rotation: 0 });
-          isStarSpinningRef.current = false;
-        },
-      },
-    );
-  };
 
   useLayoutEffect(() => {
     let cancelled = false;
@@ -267,7 +244,6 @@ export default function Hero() {
             <div
               ref={artRef}
               className="mt-2 h-[280px] w-[clamp(200px,42vw,300px)] rounded-xl p-5 md:h-[250px] md:w-[350px]"
-              onMouseEnter={handleTerminalMouseEnter}
               style={{
                 backgroundColor: terminalBackground,
                 boxShadow: "0 15px 50px rgba(0,0,0,0.6)",
@@ -316,21 +292,6 @@ export default function Hero() {
                     marginRight: "15px",
                   }}
                 ></div>
-                <span
-                  style={{
-                    color: windowControlColor,
-                    fontSize: "1.2rem",
-                    marginLeft: "auto",
-                  }}
-                >
-                  <img
-                    ref={starRef}
-                    src={star}
-                    alt="star icon"
-                    className="h-6 w-6"
-                    style={{ transformOrigin: "center center" }}
-                  />
-                </span>
               </div>
 
               <span style={{ fontSize: "1rem", lineHeight: "1.5" }}>
