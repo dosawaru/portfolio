@@ -135,7 +135,12 @@ export default function NavBar({ sectionRefs }) {
     const trigger = ScrollTrigger.create({
       trigger: section,
       start: "top 35%",
-      end: "bottom 40%",
+      end: () => {
+        if (window.innerWidth >= 768) return "bottom 40%";
+        const nav = document.querySelector("header")?.offsetHeight ?? 96;
+        return `bottom ${nav}px`;
+      },
+      invalidateOnRefresh: true,
       onUpdate: syncTheme,
       onToggle: syncTheme,
       onRefresh: syncTheme,

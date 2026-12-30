@@ -78,7 +78,7 @@ export default function Works({ forwardedRef }) {
       <div className="mt-20 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">
         <div className="col-span-1 md:col-span-8 md:col-start-3">
           <Projects
-            link=""
+            link="https://github.com/dosawaru/nba-data-reconstructor"
             img={nba}
             alt="NBA Project"
             name="NBA Lineup Chemistry Model"
