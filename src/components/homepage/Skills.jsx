@@ -2,7 +2,7 @@ import Skills from "../ui/Experience";
 import Heading from "../ui/Heading";
 
 export default function Skill() {
-  // Last item in each list is the category label (Experience styles it differently)
+  // last item is the category label
   const mlData = [
     "Gemini API",
     "LLMs & Voice AI",
@@ -45,7 +45,7 @@ export default function Skill() {
           skills
           title="the languages I speak"
           index={1}
-          description="I mostly work in TypeScript and Python, but I am comfortable in Java and JavaScript too. I use SQL for databases and Bash for scripting — a lot of that came from coursework, side projects, and my co-op experiences."
+          description="I mostly work in TypeScript and Python, but I am comfortable in Java and JavaScript too. I use SQL for databases and Bash for scripting. A lot of that came from coursework, side projects, and my co-op experiences."
           items={languages}
         />
         <Skills

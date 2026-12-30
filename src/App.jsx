@@ -41,11 +41,9 @@ function measureFrameBudget() {
 const App = () => {
   gsap.registerPlugin(ScrollTrigger);
 
-  // Refs handed down to sections so the NavBar can react to their scroll position
   const sectionRefs = useRef([]);
   const [particlesConfig, setParticlesConfig] = useState(null);
 
-  // Fade each section heading up into place as it scrolls into view
   useEffect(() => {
     const sectionHeadings = document.querySelectorAll(".section-heading");
 
@@ -80,7 +78,6 @@ const App = () => {
     ScrollTrigger.refresh();
   }, []);
 
-  // Site-wide particles (fixed to the viewport); skipped when reduced motion is preferred
   useEffect(() => {
     if (prefersReducedMotion()) return;
 

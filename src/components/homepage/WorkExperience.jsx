@@ -2,7 +2,7 @@ import Experience from "../ui/Experience";
 import Heading from "../ui/Heading";
 
 export default function WorkExperience() {
-  // Each role: [title, company, optional location, dates]. Paired with a matching description list below.
+  // [title, company, location (optional), dates]
   const experience7 = [
     "Data & Systems Engineering Extern",
     "@ Honeywell Aerospace Venture Incubator",

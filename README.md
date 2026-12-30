@@ -1,40 +1,33 @@
-# Daniel Osawaru — Portfolio
+# Portfolio
 
-My personal portfolio site, showcasing my background, work experience, projects, and skills.
+My personal site, with my background, work experience, projects, and skills.
 
-Live at **[danielosawaru.com](https://danielosawaru.com)**.
+Live at [danielosawaru.com](https://danielosawaru.com).
 
-## Tech Stack
+## Built with
 
-- **React 18** + **Vite** — UI and build tooling
-- **Tailwind CSS** — styling
-- **GSAP** + **Lenis** — scroll-driven animations and smooth scrolling
-- **Netlify** — hosting and contact form handling
-- **Google Analytics (react-ga4)** — usage tracking
+- React 18 and Vite
+- Tailwind CSS
+- GSAP and Lenis for scroll animations and smooth scrolling
+- Netlify for hosting and the contact form
+- Google Analytics (react-ga4)
 
-## Getting Started
+## Running it locally
 
 ```bash
-# Install dependencies
 npm install
-
-# Start the dev server
 npm run dev
-
-# Build for production
-npm run build
 ```
 
-The dev server runs at `http://localhost:5173` by default.
+The dev server runs at `http://localhost:5173`. Use `npm run build` for a production build.
 
-## Project Structure
+## Structure
 
 ```
 src/
   components/
-    homepage/   # Page sections (Hero, About, Education, WorkExperience, Works, Skills, Contact)
-    ui/         # Reusable pieces (NavBar, Heading, Projects, Experience, Footer, etc.)
-  assets/       # Images and icons
-  App.jsx       # Assembles the sections
-  main.jsx      # App entry point
+    homepage/   page sections
+    ui/         shared components
+  utils/        scroll, motion and analytics helpers
+  assets/       images, icons and fonts
 ```

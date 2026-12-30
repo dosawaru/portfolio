@@ -16,7 +16,6 @@ export default function Experience({
   const line = useRef(null);
   const number = useRef(null);
 
-  // Reveal the text and draw the divider line when scrolled into view
   useEffect(() => {
     if (prefersReducedMotion()) {
       gsap.set([body.current, job.current], { opacity: 1, y: 0 });
@@ -37,7 +36,6 @@ export default function Experience({
     );
 
     if (skills && number.current) {
-      // Skills: fly the big index number in from the right
       gsap.set(number.current, { autoAlpha: 0, right: -120 });
       tl.to(
         number.current,
@@ -134,7 +132,7 @@ export default function Experience({
           >
             {Array.isArray(description) ? (
               description.map((line, i) => {
-                // Pull out numbers like 30%, 2,000+ or 95% so we can bold them
+                // bold numbers like 30% or 2,000+
                 const numberTokenRegex = /^\d{1,3}(?:[,\d]*)(?:\+|%)?$/;
                 const splitRegex =
                   /(\b\d{1,3}(?:,?\d)*(?:\+|%|(?![A-Za-z\d])))/g;

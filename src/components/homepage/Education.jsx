@@ -9,7 +9,7 @@ const schools = [
     school: "Arizona State University",
     location: "Tempe, AZ",
     degree: "M.S. in Data Science, Analytics, and Engineering",
-    gpa: "3.6",
+    gpa: "3.7",
     dates: "Jan 2025 — Dec 2026",
     courses: [
       "Data Processing at Scale",
@@ -48,7 +48,6 @@ export default function Education() {
   const dots = useRef([]);
   const lines = useRef([]);
 
-  // Animate the timeline rail when the education section scrolls into view
   useEffect(() => {
     if (prefersReducedMotion()) {
       gsap.set(cards.current, { opacity: 1, y: 0 });
@@ -128,7 +127,6 @@ export default function Education() {
       <div className="mt-10 space-y-6 md:space-y-8">
         {schools.map((item, index) => (
           <div key={item.school} className="relative pl-8 md:pl-14">
-            {/* Timeline rail sits outside the fading card so dots stay visible */}
             <div
               className="pointer-events-none absolute bottom-0 left-0 top-0 w-6 md:w-7"
               aria-hidden="true"
@@ -161,10 +159,6 @@ export default function Education() {
                   </div>
 
                   <div className="flex shrink-0 flex-col md:items-end">
-                    {/* <span className="inline-flex w-fit items-center gap-2 rounded-full border border-secondary-400 px-3 py-1 text-body-4 font-medium text-accent-300 [.theme-dark_&]:border-accent-100 [.theme-dark_&]:text-secondary-200">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent-300 [.theme-dark_&]:bg-secondary-100" />
-                    GPA {item.gpa}
-                  </span> */}
                     <span className="mt-2 text-body-4 text-secondary-600 md:text-right">
                       {item.location} • {item.dates}
                     </span>

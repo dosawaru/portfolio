@@ -11,7 +11,6 @@ export default function About() {
   const heading = useRef(null);
   const body = useRef(null);
 
-  // Fade the heading then the body text in as the section enters the viewport
   useEffect(() => {
     if (prefersReducedMotion()) {
       gsap.set([heading.current, body.current], { opacity: 1, y: 0 });

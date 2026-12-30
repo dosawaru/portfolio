@@ -3,7 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  /* Custom text-selection highlight color */
   ::-moz-selection {
     background: #d1d1c7;
   }
@@ -20,7 +19,6 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Local variable fonts */
   @font-face {
     font-family: "CabinetGrotesk-Variable";
     src: url("./assets/fonts/CabinetGrotesk-Variable.ttf") format("truetype");
@@ -76,7 +74,6 @@
     line-height: clamp(6rem, 16vw, 10rem);
   }
 
-  /* Hide the custom cursor when hovering nav links */
   nav a:hover ~ .cursor {
     transform: scale(5);
     opacity: 0;
@@ -86,7 +83,7 @@
     clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 100%);
   }
 
-  /* Anchor scroll offset is handled in scroll.js (nav height + gap) */
+  /* offset is handled in scroll.js */
   section[id],
   .section-heading {
     scroll-margin-top: 0;
@@ -132,7 +129,6 @@
 }
 
 @layer utilities {
-  /* Slow pulse used on the "available" status dot in the nav */
   @keyframes subtle-blink {
     0% {
       opacity: 1;

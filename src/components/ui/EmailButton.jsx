@@ -4,7 +4,6 @@ export default function EmailButton() {
   const [copied, setCopied] = useState(false);
   const email = "dosawaru@gmail.com";
 
-  // Fallback for browsers without the clipboard API: copy from a hidden textarea
   const fallbackCopy = (text) => {
     const ta = document.createElement("textarea");
     ta.value = text;
@@ -22,7 +21,6 @@ export default function EmailButton() {
     }
   };
 
-  // Copy the email, then show the "Copied" tooltip for 2 seconds
   const handleCopy = async () => {
     let ok = false;
     if (navigator?.clipboard && navigator.clipboard.writeText) {

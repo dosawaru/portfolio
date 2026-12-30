@@ -30,7 +30,6 @@ function measureFrameBudget() {
 }
 
 export default function Hero() {
-  // Refs for the elements we animate with GSAP on mount
   const nameRef = useRef(null);
   const introRef = useRef(null);
   const artRef = useRef(null);
@@ -49,7 +48,6 @@ export default function Hero() {
   const intro =
     "I'm a software engineer and data scientist building full-stack apps, machine learning, and data systems";
 
-  // Titles that cycle through the typing animation in the terminal
   const roles = [
     "Data Scientist.",
     "Full-Stack Software Engineer.",
@@ -59,7 +57,6 @@ export default function Hero() {
     "developer who turns data into insights.",
   ];
 
-  // Terminal window colors
   const terminalBackground = "#1a1a1a";
   const terminalText = "#00ff00";
   const windowControlColor = "#bbbbbb";
@@ -83,7 +80,6 @@ export default function Hero() {
     );
   };
 
-  // Hero intro animation
   useLayoutEffect(() => {
     let cancelled = false;
 
@@ -225,7 +221,6 @@ export default function Hero() {
         className="z-10 flex w-full max-w-[1200px] flex-col items-center justify-start px-6 pb-8 pt-36 md:min-h-[80vh] md:justify-center md:pb-0 md:pt-24"
         style={{ scrollMarginTop: 96 }}
       >
-        {/* Name headline, split into spans so each letter can animate on its own */}
         <div className="mb-3 w-full md:mb-6">
           <h1
             ref={nameRef}
@@ -253,9 +248,7 @@ export default function Hero() {
           </h1>
         </div>
 
-        {/* Intro + terminal + intro: three columns on desktop, stacked on mobile */}
         <div className="flex w-full flex-col items-center justify-start gap-4 md:flex-row md:items-start md:justify-center md:gap-8">
-          {/* Left column (desktop only): intro and resume button */}
           <div className="w-full md:w-1/3 md:pl-4">
             <div className="hidden md:block">
               <p className="mt-4 max-w-xs text-secondary-700">{intro}</p>
@@ -271,7 +264,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Center column: fake terminal window */}
           <div className="z-30 flex w-full items-center justify-center md:w-1/3">
             <div
               className="mt-2 h-[280px] w-[clamp(200px,42vw,300px)] rounded-xl p-5 md:h-[250px] md:w-[350px]"
@@ -288,7 +280,6 @@ export default function Hero() {
                 justifyContent: "flex-start",
               }}
             >
-              {/* Title bar with the red/yellow/green traffic-light dots */}
               <div
                 style={{
                   display: "flex",
@@ -342,7 +333,6 @@ export default function Hero() {
                 </span>
               </div>
 
-              {/* Fake command history*/}
               <span style={{ fontSize: "1rem", lineHeight: "1.5" }}>
                 <span style={{ color: "#ffffff" }}>user:~$</span>{" "}
                 <span style={{ color: terminalText }}>
@@ -357,7 +347,6 @@ export default function Hero() {
 
               <br />
 
-              {/* Last line types out the rotating role titles */}
               <span style={{ fontSize: "1rem", lineHeight: "1.5" }}>
                 <span style={{ color: "#ffffff" }}>user:~$</span>{" "}
                 <span style={{ color: terminalText }}>echo "I am a </span>
@@ -376,7 +365,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right column: shows the intro + resume button on mobile only */}
           <div className="w-full md:flex md:w-1/3 md:flex-col md:items-start md:pl-2 ">
             <div className="p-bottom-1 mt-4 w-full px-6 pb-6 text-center md:hidden">
               <p className="mx-auto max-w-md text-secondary-700">{intro}</p>
@@ -394,7 +382,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Social links: a row at the bottom on mobile, a side column on desktop */}
       <div
         className="absolute bottom-1 left-1/2 z-10 flex -translate-x-1/2 translate-y-2/3 flex-row items-center space-x-4 
        md:bottom-auto md:left-auto md:right-8 md:top-1/2 
@@ -437,7 +424,6 @@ export default function Hero() {
         <EmailButton />
       </div>
 
-      {/* Availability note tucked in the bottom-right corner (desktop only) */}
       <div
         ref={scrollRef}
         className="absolute bottom-8 right-8 z-40 hidden text-right md:block"

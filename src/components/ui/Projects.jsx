@@ -1,4 +1,3 @@
-// Reusable project card: image links out, with year/tools tags and a title below
 export default function Projects({
   name,
   img,
@@ -18,7 +17,7 @@ export default function Projects({
 
   return (
     <div>
-      {/* "img" class is what the custom Cursor watches to grow on hover */}
+      {/* Cursor.jsx looks for the "img" class */}
       <Media
         {...mediaProps}
         className={`inline-block overflow-hidden rounded-xl border border-accent-400 ${

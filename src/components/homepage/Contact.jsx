@@ -16,7 +16,6 @@ export default function Contact() {
         second: "2-digit",
       }),
   );
-  // Tracks which email was just copied so we can show the "Copied" tooltip
   const [copiedEmail, setCopiedEmail] = useState(null);
 
   const emails = ["dosawaru@gmail.com", "dosawaru@asu.edu"];
@@ -27,7 +26,6 @@ export default function Contact() {
   const body = useRef(null);
   const contactSection = useRef(null);
 
-  // Fade the heading and body in when the section scrolls into view
   useEffect(() => {
     if (prefersReducedMotion()) {
       gsap.set([heading.current, body.current], { opacity: 1, y: 0 });
@@ -56,7 +54,6 @@ export default function Contact() {
     ScrollTrigger.refresh();
   }, [contactSection]);
 
-  // Keep the Arizona clock in the contact card ticking every second
   useEffect(() => {
     const id = setInterval(() => {
       setTime(
@@ -71,7 +68,6 @@ export default function Contact() {
     return () => clearInterval(id);
   }, []);
 
-  // Older browsers without the clipboard API fall back to a hidden textarea
   const fallbackCopy = (text) => {
     const ta = document.createElement("textarea");
     ta.value = text;
@@ -108,7 +104,6 @@ export default function Contact() {
     }
   };
 
-  // Submit the form to Netlify and show a success/error message for 5s
   const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -165,7 +160,6 @@ export default function Contact() {
             onSubmit={handleSubmit}
           >
             <input type="hidden" name="form-name" value="contact" />
-            {/* Hidden honeypot: bots fill it in, real users never see it */}
             <div style={{ display: "none" }}>
               <label>
                 Don't fill this out if you're human: <input name="bot-field" />
@@ -233,7 +227,6 @@ export default function Contact() {
               </span>
             </button>
 
-            {/* Feedback shown after the form is submitted */}
             {formSubmitted && (
               <p className="mt-4 font-medium text-green-600">
                 Thank you! Your message has been sent successfully.
@@ -250,7 +243,6 @@ export default function Contact() {
         <div className="col-span-2 grid grid-cols-1 gap-x-4 gap-y-8 text-accent-300 sm:grid-cols-2 sm:gap-y-0 md:grid-cols-1">
           <div className="space-y-3 ">
             <h4 className="text-body-1 font-semibold">Contact Details</h4>
-            {/* Click an email to copy it to the clipboard */}
             <div className="flex flex-col space-y-3 text-body-2 ">
               {emails.map((address) => {
                 const copied = copiedEmail === address;
